@@ -85,6 +85,8 @@ export function Sportsbook({
   const [schedule, setSchedule] = useState<DailySchedule>()
   const [scheduleRetry, setScheduleRetry] = useState(0)
   const [market, setMarket] = useState<SportsMarket>()
+  const [league, setLeague] = useState('')
+  const [search, setSearch] = useState('')
   const [filter, setFilter] = useState('All sports')
   const [pick, setPick] = useState<{ event: Event; option: Option }>()
   const [stake, setStake] = useState('1')
@@ -203,13 +205,23 @@ export function Sportsbook({
     }
   }
 
-  const events = market?.events.filter((event) => filter === 'All sports' || event.sport === filter)
   const scheduled = schedule?.fixtures.filter((fixture) => fixture.starts > now) ?? []
-  const sportsFilters = [...new Set([...filters, ...scheduled.map((fixture) => fixture.sport)])]
+  const markets = market?.events ?? []
+  const allFixtures = [...markets, ...scheduled]
+  const matchesSport = (fixture: { sport: string }) =>
+    filter === 'All sports' || fixture.sport === filter
+  const sportFixtures = allFixtures.filter(matchesSport)
+  const leagues = [...new Set(sportFixtures.map((fixture) => fixture.league))].sort()
+  const activeLeague = leagues.includes(league) ? league : ''
+  const query = search.trim().toLowerCase()
+  const matchesFilters = (fixture: Pick<Event, 'sport' | 'league' | 'home' | 'away'>) =>
+    matchesSport(fixture) &&
+    (!activeLeague || activeLeague === fixture.league) &&
+    [fixture.home, fixture.away, fixture.league].join(' ').toLowerCase().includes(query)
+  const events = market?.events.filter(matchesFilters)
+  const sportsFilters = [...new Set([...filters, ...allFixtures.map((fixture) => fixture.sport)])]
   if (!sportsFilters.includes(filter)) sportsFilters.push(filter)
-  const dailyFixtures = scheduled.filter(
-    (fixture) => filter === 'All sports' || fixture.sport === filter,
-  )
+  const dailyFixtures = scheduled.filter(matchesFilters)
   const footballUnavailable =
     (filter === 'All sports' || filter === 'Football') && market?.footballStatus === 'unavailable'
   const betSlip = (
@@ -303,10 +315,37 @@ export function Sportsbook({
         <div className="sports-markets">
           <div className="categories" aria-label="Sports filters">
             {sportsFilters.map((sport) => (
-              <button key={sport} aria-pressed={filter === sport} onClick={() => setFilter(sport)}>
+              <button
+                key={sport}
+                aria-pressed={filter === sport}
+                onClick={() => {
+                  setFilter(sport)
+                  setLeague('')
+                }}
+              >
                 {sport}
               </button>
             ))}
+          </div>
+          <div className="catalog-controls">
+            <label>
+              Find a match
+              <input
+                type="search"
+                placeholder="Team or league"
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            </label>
+            <label>
+              League
+              <select value={activeLeague} onChange={(event) => setLeague(event.target.value)}>
+                <option value="">All leagues</option>
+                {leagues.map((name) => (
+                  <option key={name}>{name}</option>
+                ))}
+              </select>
+            </label>
           </div>
           {schedule && schedule.status !== 'disabled' && !events?.length && (
             <section className="daily-fixtures" aria-label="Worldwide fixtures">

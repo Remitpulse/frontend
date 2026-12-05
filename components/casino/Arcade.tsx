@@ -80,6 +80,7 @@ export function Arcade() {
   const [view, setView] = useState<View>('lobby')
   const [category, setCategory] = useState<Category>('All games')
   const [favorites, setFavorites] = useState<string[]>([])
+  const [sort, setSort] = useState('featured')
   const [query, setQuery] = useState('')
   const [game, setGame] = useState<Game>()
   const [panel, setPanel] = useState<'wallet' | 'help'>()
@@ -179,6 +180,8 @@ export function Arcade() {
       (item.title + ' ' + item.subtitle).toLowerCase().includes(query.trim().toLowerCase())
     )
   })
+  if (sort === 'alphabetical') filtered.sort((left, right) => left.title.localeCompare(right.title))
+
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">
@@ -288,16 +291,22 @@ export function Arcade() {
                     <Orbit size={16} /> THE STELLAR ARCADE
                   </p>
                   <h1>
-                    Play in a<br />
-                    <em>different orbit.</em>
+                    Casino &amp; <em>Sports</em>
                   </h1>
                   <p className="hero-description">
-                    Every wager in XLM.
-                    <br className="desktop-break" /> Explore the arcade with a free demo balance.
+                    Play original games and explore real sports fixtures with simulated XLM.
                   </p>
-                  <button className="button primary hero-button" onClick={discover}>
-                    <Gamepad2 size={18} /> Explore games
-                  </button>
+                  <div className="lobby-actions">
+                    <button className="button primary hero-button" onClick={discover}>
+                      <Gamepad2 size={18} /> Browse casino
+                    </button>
+                    <button
+                      className="button outlined hero-button"
+                      onClick={() => navigate('sports')}
+                    >
+                      <Trophy size={18} /> View sportsbook
+                    </button>
+                  </div>
                 </motion.div>
               </section>
               <aside className="lobby-feature" aria-label="Featured games">
@@ -354,6 +363,26 @@ export function Arcade() {
                     onChange={(e) => setQuery(e.target.value)}
                   />
                 </label>
+              </div>
+              <div className="catalog-controls">
+                <label>
+                  Sort games
+                  <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                    <option value="featured">Featured order</option>
+                    <option value="alphabetical">Name A–Z</option>
+                  </select>
+                </label>
+                {(query || category !== 'All games') && (
+                  <button
+                    className="button outlined"
+                    onClick={() => {
+                      setQuery('')
+                      setCategory('All games')
+                    }}
+                  >
+                    Clear filters
+                  </button>
+                )}
               </div>
               <div className="categories" aria-label="Game categories">
                 {categories.map((option, index) => {
