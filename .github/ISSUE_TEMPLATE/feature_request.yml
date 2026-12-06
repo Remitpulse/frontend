@@ -1,0 +1,53 @@
+name: Feature request
+description: Suggest an improvement to the Testnet wallet, ledger views, operator tools or developer experience.
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should change? Mock-ups or screenshots are welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Wallet / Freighter
+        - Transfers and history
+        - Passkeys
+        - Operator reconciliation
+        - Demo client (games or sportsbook)
+        - Accessibility
+        - Docs, tests or tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know this is done?
+      placeholder: |
+        - [ ] ...
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This works on Stellar Testnet only and does not involve real money.
+          required: true
+        - label: I would like to work on this myself.

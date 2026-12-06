@@ -1,0 +1,74 @@
+name: Bug report
+description: Something in the wallet, ledger views, operator screen or demo client does not work as expected.
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not report security vulnerabilities here.** Follow [SECURITY.md](https://github.com/Remitpulse/frontend/blob/main/SECURITY.md) instead.
+        Never paste secret keys, seed phrases, operator tokens or session cookies. Public Testnet addresses and transaction hashes are fine.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Wallet / Freighter connection
+        - Deposits, withdrawals or transfer history
+        - Passkey recovery
+        - Activity / ledger history
+        - Operator reconciliation
+        - Demo client (games or sportsbook)
+        - Accessibility
+        - Build, tests or CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the exact error message shown, if any.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Wallet
+        2. Connect Freighter on Testnet
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: tx-hash
+    attributes:
+      label: Testnet transaction hash (if relevant)
+      placeholder: 64 hex characters
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser and version, OS, Freighter version, and whether you ran locally or used a deployment.
+      placeholder: Chrome 140 on macOS 15, Freighter 6.x, local (npm run dev)
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output or screenshots
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I am using Stellar Testnet and have not included any secret keys or tokens.
+          required: true
