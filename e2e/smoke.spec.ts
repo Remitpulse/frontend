@@ -24,6 +24,16 @@ async function stubBackend(page: Page) {
 }
 
 async function expectNoBlockingViolations(page: Page) {
+  // Entrance fades would otherwise make axe measure contrast at partial opacity.
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        (animation) =>
+          animation.playState !== 'running' ||
+          !Number.isFinite(Number(animation.effect?.getComputedTiming().endTime)),
+      ),
+  )
   const { violations } = await new AxeBuilder({ page }).analyze()
   const blocking = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
   expect(blocking.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(' | ')}`)).toEqual([])
