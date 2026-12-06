@@ -1,4 +1,4 @@
-# RemitPulse frontend: Stellar Testnet wallet and payments interface
+# RemitPulse frontend: Stellar Testnet casino and sportsbook demo
 
 [![CI](https://github.com/Remitpulse/frontend/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Remitpulse/frontend/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -6,13 +6,20 @@
 > [!WARNING]
 > **Testnet only, no real money.** This app connects only to the Stellar
 > **Testnet**. Testnet XLM and the demo credits have no cash value and cannot
-> be exchanged for real money. Never send Mainnet funds to an address shown
-> here.
+> be exchanged for real money. Only use a test account created for Testnet.
+> The project has no plans for real-money operation.
 
-A Next.js interface for moving native XLM on Stellar Testnet through the
-[Freighter](https://www.freighter.app/) wallet and for reconciling those
-transfers against an exact-stroop ledger in the
-[RemitPulse backend](https://github.com/Remitpulse/backend). It covers:
+A Next.js casino and sportsbook demo that runs on Stellar Testnet. It is built
+on a reusable [Freighter](https://www.freighter.app/) wallet, balance and
+transfer interface backed by an exact-stroop ledger in the
+[RemitPulse backend](https://github.com/Remitpulse/backend).
+
+The demo offers nine casino games (Dice, Mines, Plinko, Limbo, Coin Flip,
+European Roulette, Keno, Wheel, Baccarat) and a sportsbook. All stakes come
+from a demo-credit balance that is separate from Testnet XLM and cannot be
+withdrawn.
+
+The wallet, balance and transfer interface underneath covers:
 
 - **Freighter wallet connection.** Connects on Stellar Testnet only and checks
   the network passphrase and active address before every signature.
@@ -27,17 +34,11 @@ transfers against an exact-stroop ledger in the
 - **Operator reconciliation.** A token-protected screen compares the treasury
   with the ledger and lets an operator re-check pending transfers by hash.
 
-A **demo client of the ledger** sits on top of these: nine casino-style games
-(Dice, Mines, Plinko, Limbo, Coin Flip, European Roulette, Keno, Wheel,
-Baccarat) and a sportsbook. They exercise the ledger with **simulated funds
-only**. Stakes come from the demo-credit balance, which is separate from
-Testnet XLM and cannot be withdrawn.
-
 ## How the app fits together
 
 ```mermaid
 flowchart LR
-    Browser["Wallet · Activity · Operator · Demo client"] --> Relay["Next.js API relay<br/>/api/casino"]
+    Browser["Casino · Sportsbook · Wallet · Activity · Operator"] --> Relay["Next.js API relay<br/>/api/casino"]
     Relay --> Backend["RemitPulse backend · SQLite ledger"]
     Browser <--> Freighter["Freighter wallet<br/>(Testnet)"]
     Backend --> Horizon["Stellar Testnet Horizon"]
@@ -52,11 +53,11 @@ for the folder map and data flow.
 
 | Screen | What it shows |
 | --- | --- |
+| **Lobby** | The nine casino games, search, categories and favorites. All stakes are simulated. |
+| **Sportsbook** | Fixtures, simulated odds, a bet slip and downloadable settled tickets. All stakes are simulated. |
 | **Wallet** | Freighter connection, on-chain wallet balance, credited Testnet XLM, demo credits, deposit/withdraw, and recent Testnet transfers |
 | **Activity** | Both ledger balances, the full ledger history with Stellar Expert links, passkey enrollment and recovery, and Dice receipts |
 | **Operator** (`/operator`) | Treasury reconciliation, pending inbound/outbound transfers, per-hash recovery checks, and observed football score revisions |
-| Lobby (demo client) | The nine games, search, categories and favorites. All stakes are simulated. |
-| Sportsbook (demo client) | Fixtures, simulated odds, a bet slip and downloadable settled tickets. All stakes are simulated. |
 
 ### Balances
 
@@ -64,7 +65,7 @@ for the folder map and data flow.
 | --- | --- | --- |
 | On-chain wallet balance | The connected Freighter account on Testnet | It is your Testnet account |
 | Credited Testnet XLM | Backend ledger, credited after a confirmed deposit | Withdrawable to the session's linked wallet only |
-| Demo credits | Backend ledger, issued per session | No. Used only by the demo client. |
+| Demo credits | Backend ledger, issued per session | No. Used only for casino and sportsbook stakes. |
 
 ## Start locally
 
@@ -130,7 +131,7 @@ report compares the treasury balance with reserved funds and credited
 liabilities, runs a per-player balance audit, lists pending inbound and
 outbound transfers, and can re-check each pending transfer by hash.
 
-## Demo client: games and sportsbook (simulated funds)
+## Casino games and sportsbook (simulated funds)
 
 The games and sportsbook consume the same ledger API as the wallet, using demo
 credits only. Outcomes are drawn on the server and every stake and payout is

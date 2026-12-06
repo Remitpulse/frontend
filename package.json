@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "RemitPulse Stellar Testnet wallet and payments interface, with a simulated-funds demo client",
+  "description": "RemitPulse frontend: Stellar Testnet casino and sportsbook demo",
   "engines": {
     "node": ">=24"
   },
