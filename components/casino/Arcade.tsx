@@ -22,7 +22,9 @@ import {
 } from 'lucide-react'
 import { gameGroups, games, type CasinoState, type Game } from '@/lib/casino/catalog'
 import type { DiceProof } from '@/lib/casino/dice-proof'
+import { relayRequest } from '@/lib/casino/api'
 import { xlm } from '@/lib/casino/money'
+import { isTransactionHash } from '@/lib/casino/validation'
 import { Passkeys } from './Passkeys'
 import { Play } from './Play'
 import { Sportsbook, type DailySchedule, type SportsMarket } from './Sportsbook'
@@ -55,20 +57,8 @@ export type Result = {
   }
 }
 
-export async function casino(input?: Record<string, unknown>): Promise<Result> {
-  const response = await fetch(
-    '/api/casino',
-    input
-      ? {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(input),
-        }
-      : {},
-  )
-  const result = await response.json()
-  if (!response.ok) throw new Error(result.error || 'Casino request failed.')
-  return result
+export function casino(input?: Record<string, unknown>): Promise<Result> {
+  return relayRequest<Result>(input)
 }
 
 type View = 'lobby' | 'activity' | 'sports'
@@ -494,7 +484,7 @@ export function Arcade() {
                       <strong>{entry.game || entry.kind}</strong>
                       <small>
                         {entry.kind} ·{' '}
-                        {/^[a-f0-9]{64}$/.test(entry.detail) ? (
+                        {isTransactionHash(entry.detail) ? (
                           <a
                             href={'https://stellar.expert/explorer/testnet/tx/' + entry.detail}
                             target="_blank"
