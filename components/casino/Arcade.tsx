@@ -279,13 +279,14 @@ export function Arcade() {
                   transition={{ duration: 0.45 }}
                 >
                   <p className="eyebrow">
-                    <Orbit size={16} /> THE STELLAR ARCADE
+                    <Orbit size={16} /> STELLAR TESTNET
                   </p>
                   <h1>
-                    Casino &amp; <em>Sports</em>
+                    Casino &amp; <em>sportsbook</em> demo
                   </h1>
                   <p className="hero-description">
-                    Play original games and explore real sports fixtures with simulated XLM.
+                    Original casino games and real sports fixtures, played with simulated XLM on a
+                    reusable Freighter wallet, balance and transfer interface. No real money.
                   </p>
                   <div className="lobby-actions">
                     <button className="button primary hero-button" onClick={discover}>
