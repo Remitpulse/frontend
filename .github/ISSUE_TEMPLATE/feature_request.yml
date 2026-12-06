@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an improvement to the Testnet wallet, ledger views, operator tools or developer experience.
+description: Suggest an improvement to the casino games, sportsbook, Testnet wallet, ledger views, operator tools or developer experience.
 title: '[Feature]: '
 labels: ['enhancement']
 body:
@@ -30,7 +30,7 @@ body:
         - Transfers and history
         - Passkeys
         - Operator reconciliation
-        - Demo client (games or sportsbook)
+        - Casino games or sportsbook
         - Accessibility
         - Docs, tests or tooling
         - Other

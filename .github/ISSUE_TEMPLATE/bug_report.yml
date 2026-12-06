@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in the wallet, ledger views, operator screen or demo client does not work as expected.
+description: Something in the casino games, sportsbook, wallet, ledger views or operator screen does not work as expected.
 title: '[Bug]: '
 labels: ['bug']
 body:
@@ -18,7 +18,7 @@ body:
         - Passkey recovery
         - Activity / ledger history
         - Operator reconciliation
-        - Demo client (games or sportsbook)
+        - Casino games or sportsbook
         - Accessibility
         - Build, tests or CI
         - Other
