@@ -13,6 +13,7 @@ import type { CasinoState } from '@/lib/casino/catalog'
 import { xlm } from '@/lib/casino/money'
 import { isTransactionHash, transferAmountError } from '@/lib/casino/validation'
 import type { Result } from './Arcade'
+import { TestnetNotice } from './TestnetNotice'
 
 const testnet = 'Test SDF Network ; September 2015'
 
@@ -200,6 +201,7 @@ export function Vault({
         <Wallet size={16} /> STELLAR TESTNET
       </p>
       <h2>Wallet</h2>
+      <TestnetNotice />
       <div className="summary-grid">
         <div>
           <span>Demo balance</span>

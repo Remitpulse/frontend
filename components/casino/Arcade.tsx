@@ -26,6 +26,7 @@ import { relayRequest } from '@/lib/casino/api'
 import { xlm } from '@/lib/casino/money'
 import { isTransactionHash } from '@/lib/casino/validation'
 import { Passkeys } from './Passkeys'
+import { TestnetNotice } from './TestnetNotice'
 import { Play } from './Play'
 import { Sportsbook, type DailySchedule, type SportsMarket } from './Sportsbook'
 import { DiceReceipt } from './DiceReceipt'
@@ -509,6 +510,7 @@ export function Arcade() {
           </section>
         )}
         <footer>
+          <TestnetNotice />
           <span>RemitPulse · Stellar Testnet</span>
           <button onClick={() => setPanel('help')}>Fairness &amp; responsible play</button>
           <a href="/operator">Operator</a>
