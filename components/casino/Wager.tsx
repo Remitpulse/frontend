@@ -69,14 +69,14 @@ export function Wager({
         <button
           disabled={disabled}
           onClick={() => adjust((amount) => amount / 2n)}
-          aria-label="Halve wager"
+          aria-label="½ (halve wager)"
         >
           ½
         </button>
         <button
           disabled={disabled}
           onClick={() => adjust((amount) => amount * 2n)}
-          aria-label="Double wager"
+          aria-label="2× (double wager)"
         >
           2×
         </button>

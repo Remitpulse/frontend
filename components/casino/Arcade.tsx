@@ -213,7 +213,7 @@ export function Arcade() {
               ) : (
                 'Loading…'
               )}
-            </span>
+            </span>{' '}
             <small className="demo-label">DEMO</small>
           </button>
           <button
