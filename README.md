@@ -1,115 +1,196 @@
-# RemitPulse Stellar Arcade
+# RemitPulse frontend: Stellar Testnet wallet and payments interface
 
-The Next.js frontend serves nine casino games and a simulated sportsbook. Every stake and return is shown in XLM. The wallet connects to Stellar Testnet through Freighter and displays its balance separately from demo credits.
+[![CI](https://github.com/Remitpulse/frontend/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Remitpulse/frontend/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> [!WARNING]
+> **Testnet only, no real money.** This app connects only to the Stellar
+> **Testnet**. Testnet XLM and the demo credits have no cash value and cannot
+> be exchanged for real money. Never send Mainnet funds to an address shown
+> here.
+
+A Next.js interface for moving native XLM on Stellar Testnet through the
+[Freighter](https://www.freighter.app/) wallet and for reconciling those
+transfers against an exact-stroop ledger in the
+[RemitPulse backend](https://github.com/Remitpulse/backend). It covers:
+
+- **Freighter wallet connection.** Connects on Stellar Testnet only and checks
+  the network passphrase and active address before every signature.
+- **Three balances, kept apart.** The connected wallet's on-chain balance, the
+  Testnet XLM credited to the session's ledger, and non-withdrawable demo
+  credits are shown and handled separately.
+- **Deposits, withdrawals and transfer history.** Deposits are signed in
+  Freighter. Signed envelopes can be resumed after an interruption. Every
+  transfer links to Stellar Expert.
+- **Passkey recovery.** WebAuthn passkeys bound to the site origin restore the
+  same ledger in a new browser or after cookies are cleared.
+- **Operator reconciliation.** A token-protected screen compares the treasury
+  with the ledger and lets an operator re-check pending transfers by hash.
+
+A **demo client of the ledger** sits on top of these: nine casino-style games
+(Dice, Mines, Plinko, Limbo, Coin Flip, European Roulette, Keno, Wheel,
+Baccarat) and a sportsbook. They exercise the ledger with **simulated funds
+only**. Stakes come from the demo-credit balance, which is separate from
+Testnet XLM and cannot be withdrawn.
 
 ## How the app fits together
 
 ```mermaid
 flowchart LR
-    Browser["Lobby · Wallet · Sportsbook · Activity"] --> Relay["Next.js API relay"]
-    Relay --> Backend["Casino backend · SQLite"]
-    Browser <--> Freighter["Freighter / Varial"]
+    Browser["Wallet · Activity · Operator · Demo client"] --> Relay["Next.js API relay<br/>/api/casino"]
+    Relay --> Backend["RemitPulse backend · SQLite ledger"]
+    Browser <--> Freighter["Freighter wallet<br/>(Testnet)"]
     Backend --> Horizon["Stellar Testnet Horizon"]
     Backend --> Provider["Optional football data feed"]
 ```
 
+The browser never calls the backend directly. Every request goes through the
+same-origin relay at `app/api/casino/route.ts`, which checks the `Origin`
+header, forwards only the session cookie, content type and authorization
+headers, and disables caching. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+for the folder map and data flow.
+
 | Screen | What it shows |
 | --- | --- |
-| Lobby | Nine casino games, game search, and favorites |
-| Wallet | Demo credits, credited Testnet XLM, connected wallet balance, and transfer history |
-| Sportsbook | Fixtures, quoted simulated odds, bet slip, and downloadable settled tickets |
-| Activity | Player ledger, downloadable Dice receipts, and passkey account recovery |
-| Operator | Treasury reconciliation, pending transfer recovery, and observed football score revisions |
+| **Wallet** | Freighter connection, on-chain wallet balance, credited Testnet XLM, demo credits, deposit/withdraw, and recent Testnet transfers |
+| **Activity** | Both ledger balances, the full ledger history with Stellar Expert links, passkey enrollment and recovery, and Dice receipts |
+| **Operator** (`/operator`) | Treasury reconciliation, pending inbound/outbound transfers, per-hash recovery checks, and observed football score revisions |
+| Lobby (demo client) | The nine games, search, categories and favorites. All stakes are simulated. |
+| Sportsbook (demo client) | Fixtures, simulated odds, a bet slip and downloadable settled tickets. All stakes are simulated. |
+
+### Balances
+
+| Balance | Where it lives | Can it leave the app? |
+| --- | --- | --- |
+| On-chain wallet balance | The connected Freighter account on Testnet | It is your Testnet account |
+| Credited Testnet XLM | Backend ledger, credited after a confirmed deposit | Withdrawable to the session's linked wallet only |
+| Demo credits | Backend ledger, issued per session | No. Used only by the demo client. |
 
 ## Start locally
 
-Use Node.js 24. Start the sibling [backend](https://github.com/Remitpulse/backend/tree/stellar-casino-milestone) on port 4010, then run:
+Use Node.js 24 (`nvm use` reads `.nvmrc`). Start the
+[backend](https://github.com/Remitpulse/backend#start-locally) on port 4010,
+then run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. Set `CASINO_BACKEND_URL` for a different backend address. Set `CASINO_PUBLIC_ORIGIN` on both services to the exact public HTTPS origin when deploying behind a proxy. Use the same origin for passkey enrollment and sign-in.
+Open `http://localhost:3000`. Without a backend the UI loads and shows
+"Service unavailable". [CONTRIBUTING.md](CONTRIBUTING.md) has the full setup,
+including Freighter on Testnet.
 
 | Frontend variable | Purpose |
 | --- | --- |
 | `CASINO_BACKEND_URL` | Backend relay target, defaults to `http://127.0.0.1:4010` |
-| `CASINO_PUBLIC_ORIGIN` | Exact public origin for relay origin checks and matching backend passkeys |
+| `CASINO_PUBLIC_ORIGIN` | Exact public HTTPS origin for relay origin checks and matching backend passkeys. Set the same value on both services when deploying behind a proxy. |
 | `CASINO_STANDALONE` | Set to `1` for a Next.js standalone build |
 
-For wallet testing, open the site in a desktop browser with Freighter (Varial) installed and unlocked. Select Stellar Testnet, connect, and confirm that the address and network match the display before signing. Passkey enrollment and recovery use the same site origin.
+## Use the wallet
 
-## Games
+1. Install Freighter in a desktop browser, unlock it and select **Testnet**.
+   Fund the account with Friendbot (Freighter offers this on Testnet).
+2. Open **Wallet** and choose **Connect Freighter**. Confirm that the address
+   and network shown match the extension before signing anything.
+3. To **deposit**, enter an amount (up to 1,000 XLM, leaving the account
+   reserve), confirm eligibility and approve the payment in Freighter.
+4. To **withdraw**, request up to your credited balance. The treasury pays out
+   to the wallet linked to the session.
 
-| Game | How to play |
-| --- | --- |
-| Mines | Set 1–24 mines, reveal gems and cash out. The table shows the current return and the next gem’s potential return. |
-| Dice | Set a threshold and see four tumbling dice show the exact server roll from 00.00 to 99.99. The track shows the cutoff and win chance. |
-| Plinko | Watch the eight-step drop land in the server-selected multiplier slot. |
-| Limbo | Set a target and compare it with the final multiplier. |
-| Coin Flip | Choose heads or tails and watch the settled face turn into view. |
-| European Roulette | Choose red, black or zero and watch the wheel settle on the actual pocket. |
-| Keno | Choose five numbers and watch ten drawn numbers appear in order. |
-| Wheel | Spin a twelve-segment wheel with six blank segments. |
-| Baccarat | Back Player, Banker or Tie and see both hands dealt from the server result. |
-
-Game tables show wager presets, exact XLM returns and the most recent settled outcomes available in your activity ledger. The sportsbook offers simulated fixtures by default. With the backend football provider configured, it displays real football fixtures alongside simulated basketball and tennis. The quoted odds and wagers are simulated.
-
-## Verify and deploy
-
-Run `npm run lint`, `npm run typecheck` and `npm run build`. For Playwright, start the backend, build the frontend, run `npx playwright install chromium`, then run `npm run test:e2e`. The [backend deployment instructions](https://github.com/Remitpulse/backend/tree/stellar-casino-milestone#deploy-both-services) cover the two-service Compose stack.
-
-The deployed milestone uses simulated wagers and Stellar Testnet wallet payments. The operator can enable native Testnet transfers by configuring a funded Testnet treasury on the backend. See the [visual architecture](docs/casino-design.md).
+Testnet transfers need a funded Testnet treasury configured on the backend.
+Without one, the wallet says so and keeps transfer actions disabled.
 
 ### Resume a Testnet transfer
-
-Open **Wallet** and connect Freighter on Stellar Testnet. The on-chain
-balance belongs to the connected address. The credited Testnet balance is
-available for withdrawal to the session's linked wallet.
 
 When a deposit was signed before an interruption, **Resume signed deposit
 from this browser** retries that exact envelope. Under **Recent Testnet
 transfers**, **Check deposit** checks the selected transaction by its hash.
 For a reserved withdrawal, **Check pending withdrawal** checks the hash shown
-in the wallet. A definitive failed withdrawal returns its reserve and remains
-visible in history.
-
-### Verify a Dice round
-
-Before a wager, expand **Pre-wager Dice proof** and save the commitment for
-the next roll. The table can verify the receipt against the commitment it
-received before play. Later, open **Activity → Dice proof** to compare a
-saved commitment or download the receipt for offline verification.
+in the wallet. A withdrawal that definitively failed returns its reserve and
+stays visible in history.
 
 ### Review an expired transfer
 
 If Horizon has no receipt and the signed envelope has expired, the wallet
 shows that the transaction needs operator review. Use the transaction hash
-from the wallet or Activity when investigating. A reserved withdrawal
-remains in the pending queue until there is a recorded outcome.
+from the wallet or Activity when investigating. A reserved withdrawal stays in
+the pending queue until an outcome is recorded.
 
-### Football fixtures and ticket receipts
+### Recover an account with a passkey
 
-When the backend has a football data provider token, the sportsbook displays
-real football fixtures with simulated odds and stakes. Tickets use regulation
-time, including stoppage time. A changed kickoff or quoted price requires a new
-selection. The fixture list displays a separate notice during a feed outage.
+Open **Activity → Add passkey** to bind a passkey to the current ledger. In a
+new browser, or after clearing cookies, **Sign in with a passkey** restores
+the same ledger. Enrollment and sign-in must use the same site origin.
 
-Open **Your tickets** to review the settlement and download its receipt.
-Provider score corrections are shown with the time they were observed.
-The contracts checkout can verify the payout offline and compare the ticket
-with the provider's current result.
+### Reconcile as an operator
 
-When TheSportsDB is enabled, the sportsbook shows pre-match XLM demo markets
-on supported upcoming fixtures. The schedule rolls over daily in UTC. Kickoff
-times appear in your local timezone, and teams display provider badges or
-initials. Demo odds are fixed at placement and tickets settle using the
-provider's recorded final score. Provider coverage varies by plan.
+Open `/operator` and enter the operator token configured on the backend. The
+report compares the treasury balance with reserved funds and credited
+liabilities, runs a per-player balance audit, lists pending inbound and
+outbound transfers, and can re-check each pending transfer by hash.
+
+## Demo client: games and sportsbook (simulated funds)
+
+The games and sportsbook consume the same ledger API as the wallet, using demo
+credits only. Outcomes are drawn on the server and every stake and payout is
+written to the ledger in exact stroops. Players can pause demo wagering from
+**Play safely**.
+
+| Game | How it plays |
+| --- | --- |
+| Mines | Set 1–24 mines, reveal gems and cash out. The table shows the current return and the next gem's potential return. |
+| Dice | Set a threshold. Four tumbling dice show the exact server roll from 00.00 to 99.99. |
+| Plinko | An eight-step drop lands in the server-selected multiplier slot. |
+| Limbo | Set a target and compare it with the final multiplier. |
+| Coin Flip | Choose heads or tails. |
+| European Roulette | Choose red, black or zero. |
+| Keno | Choose five numbers and watch ten drawn numbers. |
+| Wheel | Spin a twelve-segment wheel with six blank segments. |
+| Baccarat | Back Player, Banker or Tie. |
+
+**Verifiable Dice rounds.** Before playing, expand **Pre-wager Dice proof** and
+save the commitment for the next roll. Afterwards, **Activity → Dice proof**
+compares the saved commitment with the receipt and downloads it for offline
+verification. The check runs in `lib/casino/dice-proof.ts`.
+
+**Sportsbook.** By default it offers simulated fixtures. With a football data
+provider configured on the backend, it lists real football fixtures (shown in
+your local timezone, rolling over daily in UTC) with simulated odds and
+stakes. Tickets settle on the provider's regulation-time score. A changed
+kickoff or price requires a new selection, and provider score corrections are
+shown with the time they were observed. Settled tickets can be downloaded and
+checked offline with the [contracts toolkit](https://github.com/Remitpulse/contracts).
+
+## Verify
+
+```sh
+npm run lint            # ESLint (Next.js + jsx-a11y rules)
+npm run typecheck       # tsc --noEmit
+npm test                # Vitest unit tests for lib/ and the API relay
+npm run build           # production build
+npm run test:e2e:smoke  # Playwright smoke + axe checks, no backend needed
+npm run test:e2e        # full Playwright suite, needs a running backend
+```
+
+Run `npx playwright install chromium` once before the e2e commands. CI runs
+lint, typecheck, unit tests, build and the smoke suite on every pull request.
+The [backend deployment instructions](https://github.com/Remitpulse/backend#deploy-both-services)
+cover the two-service Compose stack.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+and the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities as
+described in [SECURITY.md](SECURITY.md).
 
 ## Related repositories
 
-- [Casino and sportsbook backend](https://github.com/Remitpulse/backend) owns
-  account balances, wager settlement, and Stellar Testnet transfers.
+- [RemitPulse backend](https://github.com/Remitpulse/backend) owns account
+  balances, the stroop ledger, settlement and Stellar Testnet transfers.
 - [Stellar Testnet treasury toolkit](https://github.com/Remitpulse/contracts)
   verifies native XLM receipts and checks reconciliation records offline.
+
+## License
+
+[MIT](LICENSE)

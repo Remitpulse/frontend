@@ -466,6 +466,29 @@ footer {
 footer button {
   color: var(--violet);
 }
+.testnet-only {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-basis: 100%;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--mint) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--mint) 8%, transparent);
+  color: var(--text);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.testnet-only svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--mint);
+}
+.vault .testnet-only,
+.operator .testnet-only {
+  color: var(--text);
+}
 .notice,
 .empty {
   margin: 10px 0;

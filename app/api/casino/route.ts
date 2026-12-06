@@ -1,4 +1,5 @@
 import type { NextRequest } from 'next/server'
+import { isTransactionHash } from '@/lib/casino/validation'
 
 async function relay(request: NextRequest) {
   const origin = request.headers.get('origin')
@@ -8,7 +9,7 @@ async function relay(request: NextRequest) {
   }
   const admin = request.nextUrl.searchParams.has('admin')
   const transfer = request.nextUrl.searchParams.get('transfer')
-  if (admin && transfer !== null && !/^[a-f0-9]{64}$/.test(transfer)) {
+  if (admin && transfer !== null && !isTransactionHash(transfer)) {
     return Response.json({ error: 'Invalid transfer hash.' }, { status: 400 })
   }
   const path = admin ? (transfer ? '/admin/transfer/' + transfer : '/admin') : '/game'

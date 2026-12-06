@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { TestnetNotice } from '@/components/casino/TestnetNotice'
 import { xlm } from '@/lib/casino/money'
 
 type PendingDirection = 'inbound' | 'outbound'
@@ -72,6 +73,7 @@ export default function Operator() {
       <Link href="/">RemitPulse lobby</Link>
       <p className="eyebrow">STELLAR TESTNET</p>
       <h1>Operator</h1>
+      <TestnetNotice />
       <form
         onSubmit={async (event) => {
           event.preventDefault()

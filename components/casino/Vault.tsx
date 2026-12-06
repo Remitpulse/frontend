@@ -10,8 +10,10 @@ import {
   signTransaction,
 } from '@stellar/freighter-api'
 import type { CasinoState } from '@/lib/casino/catalog'
-import { parseXlm, STROOPS, xlm } from '@/lib/casino/money'
+import { xlm } from '@/lib/casino/money'
+import { isTransactionHash, transferAmountError } from '@/lib/casino/validation'
 import type { Result } from './Arcade'
+import { TestnetNotice } from './TestnetNotice'
 
 const testnet = 'Test SDF Network ; September 2015'
 
@@ -42,7 +44,7 @@ export function Vault({
       const { envelope, hash } = JSON.parse(saved)
       return {
         envelope: typeof envelope === 'string' ? envelope : '',
-        hash: typeof hash === 'string' && /^[a-f0-9]{64}$/.test(hash) ? hash : undefined,
+        hash: isTransactionHash(hash) ? hash : undefined,
       }
     } catch {
       return { envelope: '' }
@@ -51,29 +53,11 @@ export function Vault({
 
   const wrongWallet = !!wallet && !!state?.linkedWallet && wallet !== state.linkedWallet
   const emptyWithdrawal = direction === 'withdraw' && state?.testnet === '0'
-  let amountError = ''
-  try {
-    const stroops = parseXlm(amount)
-    if (stroops <= 0n || stroops > 1000n * STROOPS) {
-      amountError = 'Enter an amount greater than zero and up to 1,000 XLM.'
-    } else if (
-      direction === 'withdraw' &&
-      !emptyWithdrawal &&
-      state &&
-      stroops > BigInt(state.testnet)
-    ) {
-      amountError = 'The amount exceeds your credited Testnet balance.'
-    } else if (
-      direction === 'deposit' &&
-      walletBalance?.funded &&
-      stroops >= BigInt(walletBalance.stroops)
-    ) {
-      amountError =
-        'Leave enough XLM in your wallet for the Stellar account reserve and transaction fee.'
-    }
-  } catch (error) {
-    amountError = (error as Error).message
-  }
+  const amountError = transferAmountError(amount, {
+    direction,
+    credited: state?.testnet,
+    walletStroops: walletBalance?.funded ? walletBalance.stroops : undefined,
+  })
   const pendingTransfer = direction === 'deposit' ? state?.deposit : state?.withdrawal
   const explorerHash =
     hash || (direction === 'deposit' && signed.envelope ? signed.hash : pendingTransfer?.hash)
@@ -217,6 +201,7 @@ export function Vault({
         <Wallet size={16} /> STELLAR TESTNET
       </p>
       <h2>Wallet</h2>
+      <TestnetNotice />
       <div className="summary-grid">
         <div>
           <span>Demo balance</span>
