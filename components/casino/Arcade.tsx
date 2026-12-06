@@ -226,8 +226,8 @@ export function Arcade() {
         </div>
       </header>
       <aside className="rail">
-        <nav aria-label="Arcade">
-          <span className="rail-label">ARCADE</span>
+        <nav aria-label="Main">
+          <span className="rail-label">MENU</span>
           <button
             aria-current={view === 'lobby' ? 'page' : undefined}
             onClick={() => navigate('lobby')}
@@ -279,13 +279,14 @@ export function Arcade() {
                   transition={{ duration: 0.45 }}
                 >
                   <p className="eyebrow">
-                    <Orbit size={16} /> THE STELLAR ARCADE
+                    <Orbit size={16} /> STELLAR TESTNET
                   </p>
                   <h1>
-                    Casino &amp; <em>Sports</em>
+                    Casino &amp; <em>sportsbook</em> demo
                   </h1>
                   <p className="hero-description">
-                    Play original games and explore real sports fixtures with simulated XLM.
+                    Original casino games and real sports fixtures, played with simulated XLM on a
+                    reusable Freighter wallet, balance and transfer interface. No real money.
                   </p>
                   <div className="lobby-actions">
                     <button className="button primary hero-button" onClick={discover}>
@@ -440,7 +441,7 @@ export function Arcade() {
         ) : (
           <section className="activity">
             <p className="eyebrow">
-              <History size={16} /> YOUR ARCADE
+              <History size={16} /> YOUR ACCOUNT
             </p>
             <h1>Activity</h1>
             <div className="summary-grid">

@@ -3,7 +3,7 @@
 export default function ErrorPage({ reset }: { reset: () => void }) {
   return (
     <main className="operator">
-      <h1>Arcade unavailable</h1>
+      <h1>Demo unavailable</h1>
       <button className="button outlined" onClick={reset}>
         Try again
       </button>

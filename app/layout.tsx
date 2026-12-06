@@ -3,9 +3,9 @@ import { connection } from 'next/server'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'RemitPulse · Stellar Arcade',
+  title: 'RemitPulse · Stellar Testnet casino & sportsbook demo',
   description:
-    'Nine Stellar arcade, table and draw games. Wager simulated XLM in the RemitPulse arcade.',
+    'A Stellar Testnet casino and sportsbook demo built on a reusable Freighter wallet, balance and transfer interface. Simulated XLM only, no real money.',
 }
 export const viewport: Viewport = { themeColor: '#0b0a13', viewportFit: 'cover' }
 

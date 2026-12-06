@@ -51,7 +51,7 @@ export function Passkeys({
       <p>
         {active
           ? 'This account has a passkey.'
-          : 'Save a passkey to recover your arcade account on this site.'}
+          : 'Save a passkey to recover your demo account on this site.'}
       </p>
       <div>
         {!active && (
