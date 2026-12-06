@@ -9,11 +9,12 @@ For setup and commands, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## The big picture
 
-The frontend is a Next.js 16 App Router app with React 19 and TypeScript. It
-holds **no balances and no secrets**. The
-[RemitPulse backend](https://github.com/Remitpulse/backend) owns the SQLite
-stroop ledger, settlement, passkey verification and every Stellar Horizon
-call. The frontend renders state, collects user intent, and asks Freighter to
+The frontend is a Stellar Testnet casino and sportsbook demo, built on a
+reusable Freighter wallet, balance and transfer interface. It is a Next.js 16
+App Router app with React 19 and TypeScript, and it holds **no balances and
+no secrets**. The [RemitPulse backend](https://github.com/Remitpulse/backend)
+owns the SQLite stroop ledger, settlement, passkey verification and every
+Stellar Horizon call. The frontend renders state, collects user intent, and asks Freighter to
 sign Testnet payments that the backend prepared.
 
 ```mermaid
@@ -60,10 +61,10 @@ components/casino/        Client components ('use client')
 ├── Vault.tsx             Wallet dialog: Freighter connect, deposit, withdraw, history
 ├── Passkeys.tsx          WebAuthn enroll / sign-in via @simplewebauthn/browser
 ├── TestnetNotice.tsx     "Testnet only, no real money" banner
-├── Play.tsx              Demo client: one component that drives all nine games
-├── GameStage.tsx         Demo client: game animations (wheel, dice, coin, limbo)
-├── Wager.tsx             Demo client: stake input with ½ / 2× / presets
-├── Sportsbook.tsx        Demo client: fixtures, bet slip, tickets (polls every 5 s)
+├── Play.tsx              Casino: one component that drives all nine games
+├── GameStage.tsx         Casino: game animations (wheel, dice, coin, limbo)
+├── Wager.tsx             Casino: stake input with ½ / 2× / presets
+├── Sportsbook.tsx        Sportsbook: fixtures, bet slip, tickets (polls every 5 s)
 └── DiceReceipt.tsx       Verify / download a Dice proof
 
 lib/                      Framework-free logic. Unit tested, safe to import anywhere
@@ -104,7 +105,7 @@ Actions currently used by the UI:
 | Wallet | `wallet-balance`, `deposit-prepare`, `deposit-submit`, `deposit-retry`, `withdraw`, `withdraw-retry` |
 | Passkeys | `passkey-register-options` → `passkey-register-finish`, `passkey-login-options` → `passkey-login-finish` |
 | Session | `pause` |
-| Demo client | `play`, `reveal`, `cashout` (with `game`, `amount`, `setting`), `dice-commit`, `sports-market`, `sports-schedule`, `sports-place` |
+| Casino and sportsbook | `play`, `reveal`, `cashout` (with `game`, `amount`, `setting`), `dice-commit`, `sports-market`, `sports-schedule`, `sports-place` |
 
 The operator screen calls the relay with `?admin` (report) and
 `?admin&transfer=<hash>` (re-check one transfer), sending the operator token
@@ -159,7 +160,7 @@ image host or any outbound connection, update `lib/csp.ts` and its test.
 | Change what the relay forwards | `app/api/casino/route.ts` and `route.test.ts` |
 | Work on the operator screen | `app/operator/page.tsx` |
 | Improve accessibility | Run `npm run test:e2e:smoke`, which includes axe checks, then extend `e2e/smoke.spec.ts` |
-| Touch the demo client | `components/casino/Play.tsx` and `Sportsbook.tsx`. Stakes must stay on the demo balance. |
+| Work on the casino games or sportsbook | `components/casino/Play.tsx` and `Sportsbook.tsx`. Stakes must stay on the demo balance. |
 | Restyle | `app/globals.css` (tokens at the top) and `docs/casino-design.md` |
 
 A good first contribution is a unit test or a small fix in `lib/`. It needs
