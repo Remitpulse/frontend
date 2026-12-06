@@ -226,8 +226,8 @@ export function Arcade() {
         </div>
       </header>
       <aside className="rail">
-        <nav aria-label="Arcade">
-          <span className="rail-label">ARCADE</span>
+        <nav aria-label="Main">
+          <span className="rail-label">MENU</span>
           <button
             aria-current={view === 'lobby' ? 'page' : undefined}
             onClick={() => navigate('lobby')}
@@ -441,7 +441,7 @@ export function Arcade() {
         ) : (
           <section className="activity">
             <p className="eyebrow">
-              <History size={16} /> YOUR ARCADE
+              <History size={16} /> YOUR ACCOUNT
             </p>
             <h1>Activity</h1>
             <div className="summary-grid">
