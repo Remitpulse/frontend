@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "test:e2e": "playwright test",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e:smoke": "playwright test --grep @smoke"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^14.0.0",
