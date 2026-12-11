@@ -20,7 +20,7 @@
     "test:e2e:smoke": "playwright test --grep @smoke"
   },
   "dependencies": {
-    "@simplewebauthn/browser": "^14.0.0",
+    "@simplewebauthn/browser": "^14.2.0",
     "@stellar/freighter-api": "^6.0.1",
     "lucide-react": "^1.86.0",
     "motion": "^14.14.0",
