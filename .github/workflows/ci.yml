@@ -18,8 +18,8 @@ jobs:
       - run: npm install --legacy-peer-deps
       - name: Build
         env:
-          VITE_API_URL: https://atriumindregistry-client-production.up.railway.app
-          VITE_NETWORK: testnet
+          VITE_API_URL: ${{ vars.TESTNET_API_URL || 'http://localhost:4021' }}
+          VITE_STELLAR_NETWORK: testnet
         run: npm run build
       - name: Upload dist
         uses: actions/upload-artifact@v4
