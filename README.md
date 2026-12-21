@@ -6,6 +6,7 @@
     <img src="https://img.shields.io/badge/React-18-61dafb" alt="React 18">
     <img src="https://img.shields.io/badge/TypeScript-5-blue" alt="TypeScript">
     <img src="https://img.shields.io/badge/Stellar-Soroban-7D00FF" alt="Stellar">
+    <img src="https://img.shields.io/badge/network-Testnet-blue" alt="Testnet">
     <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT">
   </p>
 </div>
