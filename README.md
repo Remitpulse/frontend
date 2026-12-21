@@ -136,6 +136,6 @@ All design tokens live as CSS custom properties in `src/index.css`.
 
 ## Attribution and license
 
-This repository builds on [AtriumMind’s frontend](https://github.com/AtriumMind/AtriumMind-frontend), credited to [bolu26](https://github.com/bolu26). The [Remitpulse import commit](https://github.com/Remitpulse/frontend/commit/8ed42054910cf95d57c1b9be15ae69e560017fef) records the source replacement and rename. Later Remitpulse work includes the hosted Testnet setup, current Freighter wallet connection, creator sign-in, and the browser purchase walkthrough.
+This repository builds on [AtriumMind’s frontend](https://github.com/AtriumMind/AtriumMind-frontend). The [Remitpulse import commit](https://github.com/Remitpulse/frontend/commit/8ed42054910cf95d57c1b9be15ae69e560017fef) records the source replacement and rename. Later Remitpulse work includes the hosted Testnet setup, current Freighter wallet connection, creator sign-in, and the browser purchase walkthrough.
 
-AtriumMind’s README declares MIT and credits bolu26. The [LICENSE](./LICENSE) preserves that attribution alongside the existing Remitpulse notice.
+This repository is distributed under the [MIT License](./LICENSE), which includes the AtriumMind and Remitpulse copyright notices.
