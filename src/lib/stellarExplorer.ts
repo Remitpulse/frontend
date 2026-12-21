@@ -1,4 +1,4 @@
-// Inlined from @atriumind/registry-client
+// Inlined from @remitpulse/registry-client
 type ExplorerNetwork = "testnet" | "public";
 interface NetworkPreset { explorerNetwork: ExplorerNetwork; x402Network: string; networkPassphrase: string; sorobanRpcUrl: string; horizonUrl: string; usdcSacContractId: string; }
 const networks: Record<string, NetworkPreset> = {

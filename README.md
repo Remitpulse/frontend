@@ -68,9 +68,9 @@ pnpm build     # production build → dist/
 docker build \
   --build-arg VITE_API_URL=https://api.yourdomain.com \
   --build-arg VITE_NETWORK=mainnet \
-  -t atriumind-frontend .
+  -t remitpulse-frontend .
 
-docker run -p 8080:80 atriumind-frontend
+docker run -p 8080:80 remitpulse-frontend
 ```
 
 ## Environment variables

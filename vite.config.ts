@@ -65,7 +65,7 @@ export default defineConfig(({ mode }) => {
               urlPattern: catalogUrlPattern,
               handler: "NetworkFirst",
               options: {
-                cacheName: "atriumind-catalog",
+                cacheName: "remitpulse-catalog",
                 networkTimeoutSeconds: 10,
                 expiration: {
                   maxEntries: 32,
