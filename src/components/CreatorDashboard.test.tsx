@@ -4,6 +4,11 @@ import userEvent from "@testing-library/user-event";
 import { CreatorDashboard, type DashboardResource } from "./CreatorDashboard.js";
 import { fetchMyResources } from "../api/resources.js";
 
+const verifyResource = vi.fn();
+vi.mock("../lib/verifyResource.js", () => ({
+  verifyResource: (...args: unknown[]) => verifyResource(...args),
+}));
+
 vi.mock("../api/resources.js", () => ({
   fetchMyResources: vi.fn(),
 }));
@@ -85,3 +90,17 @@ describe("CreatorDashboard", () => {
   });
 });
 
+
+describe("CreatorDashboard verification", () => {
+  it("lets the creator verify a pending resource", async () => {
+    verifyResource.mockResolvedValue({ isOriginal: true });
+    vi.mocked(fetchMyResources).mockResolvedValue([
+      resource({ verificationStatus: "pending", listed: false }),
+    ]);
+    renderDashboard();
+
+    await userEvent.click(await screen.findByRole("button", { name: /Verify/ }));
+
+    expect(verifyResource).toHaveBeenCalledWith(expect.objectContaining({ id: "1" }), "test-key");
+  });
+});
