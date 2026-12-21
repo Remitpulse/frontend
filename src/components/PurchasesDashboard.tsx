@@ -133,3 +133,4 @@ export function PurchasesDashboard({ initialWallet = "" }: Props) {
     </div>
   );
 }
+

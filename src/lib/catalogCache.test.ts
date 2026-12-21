@@ -41,3 +41,4 @@ describe("fetchCatalogWithCache", () => {
     await expect(fetchCatalogWithCache()).rejects.toThrow("Network down");
   });
 });
+

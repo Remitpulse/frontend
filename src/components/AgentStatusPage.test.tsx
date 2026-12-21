@@ -72,3 +72,4 @@ describe("AgentStatusPage (#221)", () => {
     expect(screen.getByRole("button", { name: /try again/i })).toBeInTheDocument();
   });
 });
+

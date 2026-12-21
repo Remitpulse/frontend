@@ -20,3 +20,4 @@ export async function fetchBuyerPayments(address: string): Promise<PaymentReceip
   if (!res.ok) throw new Error("Failed to load buyer payments");
   return res.json();
 }
+

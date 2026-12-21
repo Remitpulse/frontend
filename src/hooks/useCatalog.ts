@@ -19,3 +19,4 @@ export function useCatalog<T>(filters: CatalogFilters) {
 
   return { ...asyncState, stale, syncedAt };
 }
+

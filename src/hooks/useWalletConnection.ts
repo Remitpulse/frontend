@@ -121,3 +121,4 @@ export function useWalletConnection(): WalletState {
 
   return { status, address, error, connect, disconnect };
 }
+

@@ -387,3 +387,4 @@ export function ResourcePreviewModal({
     </div>
   );
 }
+

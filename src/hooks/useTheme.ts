@@ -27,3 +27,4 @@ export function useTheme(): { theme: Theme; toggleTheme: () => void } {
 
   return { theme, toggleTheme };
 }
+

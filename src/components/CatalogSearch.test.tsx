@@ -255,3 +255,4 @@ describe("CatalogSearch – keyboard navigation", () => {
     expect(options[1]).toHaveAttribute("tabindex", "-1");
   });
 });
+

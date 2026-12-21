@@ -164,3 +164,4 @@ describe("RegisterModal", () => {
     expect(onClose).toHaveBeenCalled();
   });
 });
+

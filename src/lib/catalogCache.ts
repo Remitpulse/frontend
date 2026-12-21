@@ -33,3 +33,4 @@ export async function fetchCatalogWithCache(filters?: CatalogFilters): Promise<C
     throw err;
   }
 }
+

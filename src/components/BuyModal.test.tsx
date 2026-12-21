@@ -144,3 +144,4 @@ describe("BuyModal", () => {
     expect(onCopyUrl).toHaveBeenCalledWith(defaultProps.accessUrl);
   });
 });
+

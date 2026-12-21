@@ -99,3 +99,4 @@ export function TransferOwnershipModal({ resourceId, apiKey, onClose, onConfirme
     </div>
   );
 }
+
