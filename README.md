@@ -132,6 +132,7 @@ All design tokens live as CSS custom properties in `src/index.css`.
 |---|---|
 | [Remitpulse-backend](https://github.com/Remitpulse/backend) | Express API + Supabase |
 | [Remitpulse-contracts](https://github.com/Remitpulse/contracts) | Soroban smart contracts |
+| [Remitpulse-deploy](https://github.com/Remitpulse/deploy) | Deployment runbook and scripts |
 
 ## License
 
