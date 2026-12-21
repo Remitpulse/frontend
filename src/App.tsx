@@ -62,26 +62,26 @@ const DEFAULT_FILTERS: CatalogFilters = {
 
 /* ─── icon helpers ──────────────────────────────────────────────────────── */
 const NavIcons: Record<Tab, React.ReactNode> = {
-  catalog:     <svg className="atrium-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><rect x="1" y="1" width="7" height="7" rx="1.5"/><rect x="10" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="10" width="7" height="7" rx="1.5"/><rect x="10" y="10" width="7" height="7" rx="1.5"/></svg>,
-  dashboard:   <svg className="atrium-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M2 9a7 7 0 1 0 14 0A7 7 0 0 0 2 9Z"/><path d="M9 9V5M9 9l3 3"/></svg>,
-  analytics:   <svg className="atrium-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M2 16 6 9l3 4 3-6 4 7"/></svg>,
-  purchases:   <svg className="atrium-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M3 3h12l-1.5 9H4.5L3 3ZM6 14.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0ZM11 14.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0Z"/></svg>,
-  leaderboard: <svg className="atrium-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M9 2v14M5 6v10M13 4v12"/></svg>,
-  agent:       <svg className="atrium-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><circle cx="9" cy="7" r="4"/><path d="M1 17c0-4 3.6-7 8-7s8 3 8 7"/></svg>,
+  catalog:     <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><rect x="1" y="1" width="7" height="7" rx="1.5"/><rect x="10" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="10" width="7" height="7" rx="1.5"/><rect x="10" y="10" width="7" height="7" rx="1.5"/></svg>,
+  dashboard:   <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M2 9a7 7 0 1 0 14 0A7 7 0 0 0 2 9Z"/><path d="M9 9V5M9 9l3 3"/></svg>,
+  analytics:   <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M2 16 6 9l3 4 3-6 4 7"/></svg>,
+  purchases:   <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M3 3h12l-1.5 9H4.5L3 3ZM6 14.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0ZM11 14.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0Z"/></svg>,
+  leaderboard: <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M9 2v14M5 6v10M13 4v12"/></svg>,
+  agent:       <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><circle cx="9" cy="7" r="4"/><path d="M1 17c0-4 3.6-7 8-7s8 3 8 7"/></svg>,
 };
 
 /* ─── status tag ────────────────────────────────────────────────────────── */
 function StatusTag({ status, type }: { status: string; type: "verify" | "chain" }) {
   const cls = type === "verify"
-    ? status === "verified"  ? "atrium-card__tag--verified"
-    : status === "rejected"  ? "atrium-card__tag--rejected"
-    :                          "atrium-card__tag--pending"
-    : status === "registered"? "atrium-card__tag--onchain"
-    : status === "failed"    ? "atrium-card__tag--rejected"
-    : status === "pending"   ? "atrium-card__tag--pending"
-    :                          "atrium-card__tag--gray";
+    ? status === "verified"  ? "rp-card__tag--verified"
+    : status === "rejected"  ? "rp-card__tag--rejected"
+    :                          "rp-card__tag--pending"
+    : status === "registered"? "rp-card__tag--onchain"
+    : status === "failed"    ? "rp-card__tag--rejected"
+    : status === "pending"   ? "rp-card__tag--pending"
+    :                          "rp-card__tag--gray";
   const label = type === "chain" && status === "none" ? "off-chain" : status;
-  return <span className={`atrium-card__tag ${cls}`}>{label}</span>;
+  return <span className={`rp-card__tag ${cls}`}>{label}</span>;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -139,34 +139,34 @@ export default function App() {
 
   /* ── Sidebar ─────────────────────────────────────────────────────────── */
   const renderSidebar = () => (
-    <aside className={`atrium-sidebar ${sidebarOpen ? "atrium-sidebar--open" : ""}`}>
+    <aside className={`rp-sidebar ${sidebarOpen ? "rp-sidebar--open" : ""}`}>
       {/* brand */}
-      <div className="atrium-sidebar__brand">
-        <div className="atrium-sidebar__logo">⬡</div>
-        <span className="atrium-sidebar__name">Remitpulse</span>
+      <div className="rp-sidebar__brand">
+        <div className="rp-sidebar__logo">⬡</div>
+        <span className="rp-sidebar__name">Remitpulse</span>
       </div>
 
       {/* nav */}
-      <nav className="atrium-sidebar__nav" role="navigation" aria-label="Main navigation">
-        <div className="atrium-nav-label">Marketplace</div>
+      <nav className="rp-sidebar__nav" role="navigation" aria-label="Main navigation">
+        <div className="rp-nav-label">Marketplace</div>
         {(["catalog", "leaderboard", "purchases", "agent"] as Tab[]).map((t) => (
-          <button key={t} className={`atrium-nav-item ${tab === t ? "atrium-nav-item--active" : ""}`}
+          <button key={t} className={`rp-nav-item ${tab === t ? "rp-nav-item--active" : ""}`}
             onClick={() => { setTab(t); setSidebarOpen(false); }}>
             {NavIcons[t]} {t.charAt(0).toUpperCase() + t.slice(1)}
           </button>
         ))}
 
         {API_KEY && (
-          <div className="atrium-nav-group">
-            <div className="atrium-nav-label">Creator</div>
+          <div className="rp-nav-group">
+            <div className="rp-nav-label">Creator</div>
             {(["dashboard", "analytics"] as Tab[]).map((t) => (
-              <button key={t} className={`atrium-nav-item ${tab === t ? "atrium-nav-item--active" : ""}`}
+              <button key={t} className={`rp-nav-item ${tab === t ? "rp-nav-item--active" : ""}`}
                 onClick={() => { setTab(t); setSidebarOpen(false); }}>
                 {NavIcons[t]} {t.charAt(0).toUpperCase() + t.slice(1)}
               </button>
             ))}
-            <button className="atrium-nav-item" onClick={() => { setShowPublish(true); setSidebarOpen(false); }}>
-              <svg className="atrium-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}>
+            <button className="rp-nav-item" onClick={() => { setShowPublish(true); setSidebarOpen(false); }}>
+              <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}>
                 <path d="M9 2v14M2 9h14"/>
               </svg>
               Publish Resource
@@ -176,22 +176,22 @@ export default function App() {
       </nav>
 
       {/* bottom: registry counter + wallet */}
-      <div className="atrium-sidebar__bottom">
+      <div className="rp-sidebar__bottom">
         {registryCount !== null && (
-          <div style={{ padding: "6px 10px", fontSize: 11, color: "var(--atrium-text-muted)" }}>
-            <span style={{ color: "var(--atrium-violet-hi)", fontWeight: 600 }}>{registryCount}</span>
+          <div style={{ padding: "6px 10px", fontSize: 11, color: "var(--rp-text-muted)" }}>
+            <span style={{ color: "var(--rp-violet-hi)", fontWeight: 600 }}>{registryCount}</span>
             {" "}resource{registryCount !== 1 ? "s" : ""} on-chain
           </div>
         )}
-        <button className="atrium-wallet-btn" onClick={wallet.status === "connected" ? wallet.disconnect : wallet.connect}
+        <button className="rp-wallet-btn" onClick={wallet.status === "connected" ? wallet.disconnect : wallet.connect}
           style={{ width: "100%", justifyContent: "flex-start" }}>
-          <span className={`atrium-wallet-dot ${wallet.status === "connected" ? "atrium-wallet-dot--connected" : "atrium-wallet-dot--disconnected"}`} />
+          <span className={`rp-wallet-dot ${wallet.status === "connected" ? "rp-wallet-dot--connected" : "rp-wallet-dot--disconnected"}`} />
           {wallet.status === "connected"
             ? `${wallet.address!.slice(0, 6)}…${wallet.address!.slice(-4)}`
             : "Connect Wallet"}
         </button>
-        <button className="atrium-nav-item" onClick={toggleTheme}>
-          <svg className="atrium-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}>
+        <button className="rp-nav-item" onClick={toggleTheme}>
+          <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}>
             {theme === "dark"
               ? <><circle cx="9" cy="9" r="4"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.5 3.5l1.5 1.5M13 13l1.5 1.5M13 3.5 11.5 5M4.5 13 3 14.5"/></>
               : <path d="M13.5 10.5A5 5 0 0 1 6.5 3.5a7 7 0 1 0 7 7Z"/>}
@@ -210,23 +210,23 @@ export default function App() {
   };
 
   const renderTopbar = () => (
-    <header className="atrium-topbar">
+    <header className="rp-topbar">
       {/* mobile hamburger */}
-      <button className="atrium-btn atrium-btn--ghost atrium-btn--sm"
+      <button className="rp-btn rp-btn--ghost rp-btn--sm"
         style={{ display: "none" }} // shown via media query below
         onClick={() => setSidebarOpen(!sidebarOpen)}
         aria-label="Toggle menu">
         ☰
       </button>
-      <span className="atrium-topbar__title">{tabTitles[tab]}</span>
-      <div className="atrium-topbar__actions">
+      <span className="rp-topbar__title">{tabTitles[tab]}</span>
+      <div className="rp-topbar__actions">
         {registryStatus === "error" && (
-          <button className="atrium-btn atrium-btn--ghost atrium-btn--sm" onClick={retryRegistry}>
+          <button className="rp-btn rp-btn--ghost rp-btn--sm" onClick={retryRegistry}>
             ⚠ Retry registry
           </button>
         )}
         {API_KEY && (
-          <button className="atrium-btn atrium-btn--primary atrium-btn--sm" onClick={() => setShowPublish(true)}>
+          <button className="rp-btn rp-btn--primary rp-btn--sm" onClick={() => setShowPublish(true)}>
             + Publish
           </button>
         )}
@@ -240,23 +240,23 @@ export default function App() {
       {catalogStale && resourcesStatus === "success" && <CatalogStaleBanner syncedAt={catalogSyncedAt} />}
 
       {/* search bar */}
-      <div className="atrium-search">
-        <div className="atrium-search__field">
-          <svg className="atrium-search__icon" width="14" height="14" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={2}>
+      <div className="rp-search">
+        <div className="rp-search__field">
+          <svg className="rp-search__icon" width="14" height="14" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={2}>
             <circle cx="7.5" cy="7.5" r="5.5"/><path d="M13 13l3 3"/>
           </svg>
-          <input className="atrium-input atrium-search__input" placeholder="Search resources…"
+          <input className="rp-input rp-search__input" placeholder="Search resources…"
             value={filters.search}
             onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))} />
         </div>
-        <select className="atrium-input atrium-select" style={{ width: "auto", flexShrink: 0 }}
+        <select className="rp-input rp-select" style={{ width: "auto", flexShrink: 0 }}
           value={filters.resourceType}
           onChange={(e) => setFilters((f) => ({ ...f, resourceType: e.target.value as "all" | "file" | "link" }))}>
           <option value="all">All types</option>
           <option value="file">Files</option>
           <option value="link">Links</option>
         </select>
-        <select className="atrium-input atrium-select" style={{ width: "auto", flexShrink: 0 }}
+        <select className="rp-input rp-select" style={{ width: "auto", flexShrink: 0 }}
           value={filters.verificationStatus}
           onChange={(e) => setFilters((f) => ({ ...f, verificationStatus: e.target.value as "all" | "verified" | "pending" | "rejected" }))}>
           <option value="all">All status</option>
@@ -264,19 +264,19 @@ export default function App() {
           <option value="pending">Pending</option>
           <option value="rejected">Rejected</option>
         </select>
-        <input className="atrium-input" style={{ width: 90 }} placeholder="Min $"
+        <input className="rp-input" style={{ width: 90 }} placeholder="Min $"
           value={filters.minPrice}
           onChange={(e) => setFilters((f) => ({ ...f, minPrice: e.target.value }))} />
-        <input className="atrium-input" style={{ width: 90 }} placeholder="Max $"
+        <input className="rp-input" style={{ width: 90 }} placeholder="Max $"
           value={filters.maxPrice}
           onChange={(e) => setFilters((f) => ({ ...f, maxPrice: e.target.value }))} />
         {(filters.search || filters.resourceType !== "all" || filters.verificationStatus !== "all" || filters.minPrice || filters.maxPrice) && (
-          <button className="atrium-btn atrium-btn--ghost atrium-btn--sm" onClick={() => setFilters(DEFAULT_FILTERS)}>
+          <button className="rp-btn rp-btn--ghost rp-btn--sm" onClick={() => setFilters(DEFAULT_FILTERS)}>
             Clear
           </button>
         )}
         {resourcesStatus === "success" && (
-          <span style={{ fontSize: 12, color: "var(--atrium-text-muted)", marginLeft: "auto" }}>
+          <span style={{ fontSize: 12, color: "var(--rp-text-muted)", marginLeft: "auto" }}>
             {filteredResources.length} resource{filteredResources.length !== 1 ? "s" : ""}
           </span>
         )}
@@ -287,51 +287,51 @@ export default function App() {
 
       {resourcesStatus === "success" && (
         filteredResources.length === 0
-          ? <div className="atrium-empty">
-              <div className="atrium-empty__icon">🗄</div>
-              <div className="atrium-empty__title">No resources found</div>
+          ? <div className="rp-empty">
+              <div className="rp-empty__icon">🗄</div>
+              <div className="rp-empty__title">No resources found</div>
               <p style={{ fontSize: 13 }}>
                 {filters.search || filters.resourceType !== "all" || filters.verificationStatus !== "all"
                   ? "Try adjusting your filters."
                   : "Be the first to publish a resource on Remitpulse."}
               </p>
               {!(filters.search) && (
-                <button className="atrium-btn atrium-btn--primary" onClick={() => setShowPublish(true)}>
+                <button className="rp-btn rp-btn--primary" onClick={() => setShowPublish(true)}>
                   Publish a resource
                 </button>
               )}
             </div>
-          : <div className="atrium-resource-grid">
+          : <div className="rp-resource-grid">
               {filteredResources.map((r) => (
-                <article key={r.id} className="atrium-resource-card">
-                  <div className="atrium-resource-card__header">
-                    <div className="atrium-resource-card__title">{r.title}</div>
-                    <div className="atrium-resource-card__price">{r.price} USDC</div>
+                <article key={r.id} className="rp-resource-card">
+                  <div className="rp-resource-card__header">
+                    <div className="rp-resource-card__title">{r.title}</div>
+                    <div className="rp-resource-card__price">{r.price} USDC</div>
                   </div>
                   {r.publisherName && (
-                    <div className="atrium-resource-card__publisher">by {r.publisherName}</div>
+                    <div className="rp-resource-card__publisher">by {r.publisherName}</div>
                   )}
-                  <div className="atrium-resource-card__tags">
+                  <div className="rp-resource-card__tags">
                     <StatusTag status={r.verificationStatus} type="verify" />
                     <StatusTag status={r.onchainStatus}      type="chain"  />
                     {r.onchainStatus === "registered" && r.onchainTxHash && (
                       <ExplorerLink type="tx" value={r.onchainTxHash}
-                        className="atrium-card__tag atrium-card__tag--onchain">
+                        className="rp-card__tag rp-card__tag--onchain">
                         View tx ↗
                       </ExplorerLink>
                     )}
                   </div>
-                  <div className="atrium-resource-card__footer">
+                  <div className="rp-resource-card__footer">
                     <ExplorerLink type="account" value={r.walletAddress}
-                      className="atrium-resource-card__addr">
+                      className="rp-resource-card__addr">
                       {r.walletAddress}
                     </ExplorerLink>
-                    <div className="atrium-resource-card__actions">
-                      <button className="atrium-btn atrium-btn--ghost atrium-btn--sm"
+                    <div className="rp-resource-card__actions">
+                      <button className="rp-btn rp-btn--ghost rp-btn--sm"
                         onClick={() => setActiveModal({ kind: "preview", resource: r })}>
                         Preview
                       </button>
-                      <button className="atrium-btn atrium-btn--buy atrium-btn--sm"
+                      <button className="rp-btn rp-btn--buy rp-btn--sm"
                         onClick={() => setActiveModal({ kind: "buy", resource: r })}>
                         Buy
                       </button>
@@ -346,7 +346,7 @@ export default function App() {
 
   /* ─────────────────────────────────────────────────────────────────────── */
   return (
-    <div className="atrium-shell">
+    <div className="rp-shell">
       {/* overlay for mobile */}
       {sidebarOpen && (
         <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 35 }}
@@ -355,10 +355,10 @@ export default function App() {
 
       {renderSidebar()}
 
-      <div className="atrium-main">
+      <div className="rp-main">
         {renderTopbar()}
 
-        <main id="main-content" className="atrium-content">
+        <main id="main-content" className="rp-content">
           {tab === "catalog"     && renderCatalog()}
           {tab === "leaderboard" && <Leaderboard />}
           {tab === "purchases"   && <PurchasesDashboard initialWallet={wallet.address ?? ""} />}
