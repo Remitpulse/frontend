@@ -58,7 +58,7 @@ describe("EditPriceModal", () => {
     await user.type(input, "3.00");
     await user.click(screen.getByRole("button", { name: /update price/i }));
 
-    expect(mockEditPrice).toHaveBeenCalledWith("3");
+    expect(mockEditPrice).toHaveBeenCalledWith("3.00");
   });
 
   it("shows in-progress status labels", () => {

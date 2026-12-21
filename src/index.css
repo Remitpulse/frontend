@@ -721,6 +721,11 @@ body {
   .rp-main { margin-left: 0; }
 }
 
+.rp-menu-btn { display: none; }
+@media (max-width: 768px) {
+  .rp-menu-btn { display: inline-flex; }
+}
+
 /* ── Light mode override ────────────────────────────────────────────────── */
 @media (prefers-color-scheme: light) {
   body.rp-light {

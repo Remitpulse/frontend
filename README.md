@@ -12,6 +12,10 @@
 
 ---
 
+## Creators
+
+Choose **Become a creator** in the app to register or to enter your API key. The key is kept for the current browser tab only.
+
 ## What is Remitpulse?
 
 Remitpulse is a decentralised marketplace where creators publish **paywalled digital resources** — APIs, datasets, documents, and research — secured by **x402 Stellar micropayments** and **Soroban smart contracts**. Buyers pay once (or subscribe) and get on-chain proof of access.
@@ -55,7 +59,7 @@ npm install --legacy-peer-deps
 
 # Environment
 cp .env.example .env
-# Edit .env — set VITE_API_URL to your backend, VITE_API_KEY if you're a publisher
+# Edit .env — set VITE_API_URL to your backend
 
 npm run dev      # http://localhost:5173
 npm test        # unit tests
@@ -78,7 +82,6 @@ docker run -p 8080:80 remitpulse-frontend
 | Variable | Required | Description |
 |---|---|---|
 | `VITE_API_URL` | ✅ | Backend API base URL |
-| `VITE_API_KEY` | Publisher only | API key for creator features |
 | `VITE_STELLAR_NETWORK` | ✅ | `testnet` or `mainnet` |
 | `VITE_SENTRY_DSN` | ❌ | Sentry DSN for error tracking |
 

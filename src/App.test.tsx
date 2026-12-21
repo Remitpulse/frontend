@@ -40,8 +40,8 @@ describe("App catalog empty states", () => {
 
     expect(await screen.findByText("The catalog is empty")).toBeInTheDocument();
     expect(screen.getByText(/No resources have been published yet/)).toBeInTheDocument();
-    const cta = screen.getByRole("link", { name: /Publish a resource/ });
-    expect(cta).toHaveAttribute("href", "https://github.com/Remitpulse/backend#api-reference");
+    await userEvent.click(screen.getByRole("button", { name: /Publish a resource/ }));
+    expect(screen.getByRole("dialog", { name: "Creator sign-in" })).toBeInTheDocument();
   });
 
   it("shows the no-matches state when filters exclude every resource", async () => {

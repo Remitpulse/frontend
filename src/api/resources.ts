@@ -15,7 +15,6 @@ export interface Resource {
 }
 import { signedPublisherFetch } from "./requestSignature.js";
 
-export type { Resource };
 export { Networks as registryNetworks };
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
@@ -283,9 +282,8 @@ export async function publishLinkResource(
   apiKey: string,
   signal?: AbortSignal,
 ): Promise<any> {
-  const res = await fetch(`${API_BASE}/resources`, {
+  const res = await signedPublisherFetch(`${API_BASE}/resources`, apiKey, {
     method: "POST",
-    headers: { "Content-Type": "application/json", "x-api-key": apiKey },
     body: JSON.stringify(data),
     signal,
   });

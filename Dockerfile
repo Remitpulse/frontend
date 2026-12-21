@@ -7,7 +7,6 @@ RUN npm ci --legacy-peer-deps
 
 COPY . .
 ARG VITE_API_URL
-ARG VITE_API_KEY
 ARG VITE_STELLAR_NETWORK=testnet
 RUN npm run build
 

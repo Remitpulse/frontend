@@ -1,4 +1,3 @@
-/// <reference path="../types/freighter.d.ts" />
 import React, { useState } from "react";
 import { prepareRegisterTx, submitRegisterTx, RegistrationError } from "../api/resources.js";
 
@@ -44,15 +43,14 @@ export function RegisterModal({ resourceId, apiKey, onClose, onConfirmed }: Regi
     try {
       setState("submitting");
 
-      // Check if Freighter is available
-      if (!window.freighterApi) {
-        throw new Error("Freighter wallet not found. Please install Freighter extension.");
-      }
-
       // Sign the transaction with Freighter
-      const signedXdr = await window.freighterApi.signTransaction(unsignedXdr, {
+      const { signTransaction } = await import("@stellar/freighter-api");
+      const { signedTxXdr: signedXdr, error: signError } = await signTransaction(unsignedXdr, {
         networkPassphrase,
       });
+      if (signError || !signedXdr) {
+        throw new Error(signError?.message ?? "Freighter did not sign the transaction.");
+      }
 
       // Submit the signed transaction
       const result = await submitRegisterTx(resourceId, signedXdr, apiKey);

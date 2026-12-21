@@ -21,6 +21,8 @@ import { useTheme }               from "./hooks/useTheme.js";
 import { useAsync }               from "./hooks/useAsync.js";
 import { useCatalog }             from "./hooks/useCatalog.js";
 import { useWalletConnection }    from "./hooks/useWalletConnection.js";
+import { usePublisherKey }        from "./hooks/usePublisherKey.js";
+import { CreatorSignInModal }     from "./components/CreatorSignInModal.js";
 import { fetchRegistryStatus }    from "./api/resources.js";
 import type { CatalogFilters }    from "./api/resources.js";
 
@@ -50,7 +52,6 @@ type ActiveModal =
 type Tab = "catalog" | "dashboard" | "analytics" | "leaderboard" | "purchases" | "agent";
 
 /* ─── constants ─────────────────────────────────────────────────────────── */
-const API_KEY = import.meta.env.VITE_API_KEY ?? "";
 
 const DEFAULT_FILTERS: CatalogFilters = {
   search: "",
@@ -97,6 +98,9 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen]   = useState(false);
   const { theme, toggleTheme }          = useTheme();
   const wallet                          = useWalletConnection();
+  const publisher                       = usePublisherKey();
+  const API_KEY                         = publisher.apiKey;
+  const [showSignIn, setShowSignIn]     = useState(false);
   const { t }                           = useTranslation();
 
   /* catalog */
@@ -173,6 +177,15 @@ export default function App() {
             </button>
           </div>
         )}
+        {API_KEY ? (
+          <button className="rp-nav-item" onClick={() => { publisher.signOut(); setTab("catalog"); setSidebarOpen(false); }}>
+            Sign out of creator
+          </button>
+        ) : (
+          <button className="rp-nav-item" onClick={() => { setShowSignIn(true); setSidebarOpen(false); }}>
+            Become a creator
+          </button>
+        )}
       </nav>
 
       {/* bottom: registry counter + wallet */}
@@ -198,6 +211,9 @@ export default function App() {
           </svg>
           {theme === "dark" ? "Light mode" : "Dark mode"}
         </button>
+        {wallet.error && (
+          <div role="alert" style={{ padding: "4px 10px", fontSize: 11, color: "#f87171" }}>{wallet.error}</div>
+        )}
         <LanguageSwitcher />
       </div>
     </aside>
@@ -212,8 +228,7 @@ export default function App() {
   const renderTopbar = () => (
     <header className="rp-topbar">
       {/* mobile hamburger */}
-      <button className="rp-btn rp-btn--ghost rp-btn--sm"
-        style={{ display: "none" }} // shown via media query below
+      <button className="rp-btn rp-btn--ghost rp-btn--sm rp-menu-btn"
         onClick={() => setSidebarOpen(!sidebarOpen)}
         aria-label="Toggle menu">
         ☰
@@ -234,6 +249,9 @@ export default function App() {
     </header>
   );
 
+  const hasFilters = Boolean(filters.search || filters.resourceType !== "all" ||
+    filters.verificationStatus !== "all" || filters.minPrice || filters.maxPrice);
+
   /* ── Catalog tab ─────────────────────────────────────────────────────── */
   const renderCatalog = () => (
     <>
@@ -245,7 +263,7 @@ export default function App() {
           <svg className="rp-search__icon" width="14" height="14" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={2}>
             <circle cx="7.5" cy="7.5" r="5.5"/><path d="M13 13l3 3"/>
           </svg>
-          <input className="rp-input rp-search__input" placeholder="Search resources…"
+          <input className="rp-input rp-search__input" aria-label="Search resources" placeholder="Search resources…"
             value={filters.search}
             onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))} />
         </div>
@@ -270,7 +288,7 @@ export default function App() {
         <input className="rp-input" style={{ width: 90 }} placeholder="Max $"
           value={filters.maxPrice}
           onChange={(e) => setFilters((f) => ({ ...f, maxPrice: e.target.value }))} />
-        {(filters.search || filters.resourceType !== "all" || filters.verificationStatus !== "all" || filters.minPrice || filters.maxPrice) && (
+        {hasFilters && filteredResources.length > 0 && (
           <button className="rp-btn rp-btn--ghost rp-btn--sm" onClick={() => setFilters(DEFAULT_FILTERS)}>
             Clear
           </button>
@@ -289,16 +307,22 @@ export default function App() {
         filteredResources.length === 0
           ? <div className="rp-empty">
               <div className="rp-empty__icon">🗄</div>
-              <div className="rp-empty__title">No resources found</div>
-              <p style={{ fontSize: 13 }}>
-                {filters.search || filters.resourceType !== "all" || filters.verificationStatus !== "all"
-                  ? "Try adjusting your filters."
-                  : "Be the first to publish a resource on Remitpulse."}
-              </p>
-              {!(filters.search) && (
-                <button className="rp-btn rp-btn--primary" onClick={() => setShowPublish(true)}>
-                  Publish a resource
-                </button>
+              {hasFilters ? (
+                <>
+                  <div className="rp-empty__title">No resources match your filters.</div>
+                  <button className="rp-btn rp-btn--primary" onClick={() => setFilters(DEFAULT_FILTERS)}>
+                    Clear filters
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className="rp-empty__title">The catalog is empty</div>
+                  <p style={{ fontSize: 13 }}>No resources have been published yet.</p>
+                  <button className="rp-btn rp-btn--primary"
+                    onClick={() => (API_KEY ? setShowPublish(true) : setShowSignIn(true))}>
+                    Publish a resource
+                  </button>
+                </>
               )}
             </div>
           : <div className="rp-resource-grid">
@@ -403,6 +427,10 @@ export default function App() {
       {showPublish && API_KEY && (
         <PublishModal apiKey={API_KEY} onClose={() => setShowPublish(false)}
           onPublished={() => retryResources()} />
+      )}
+      {showSignIn && (
+        <CreatorSignInModal walletAddress={wallet.address ?? ""} onClose={() => setShowSignIn(false)}
+          onSignedIn={(key) => { publisher.signIn(key); setShowSignIn(false); setTab("dashboard"); }} />
       )}
       {toast && (
         <Toast message={toast.message} fallbackUrl={toast.fallbackUrl} onDismiss={() => setToast(null)} />
