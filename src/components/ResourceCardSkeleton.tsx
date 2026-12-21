@@ -47,3 +47,4 @@ export function ResourceGridSkeleton({ count = 6 }: { count?: number }) {
     </div>
   );
 }
+

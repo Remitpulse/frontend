@@ -17,3 +17,4 @@ export function CatalogStaleBanner({ syncedAt }: Props) {
     </div>
   );
 }
+

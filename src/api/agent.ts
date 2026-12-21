@@ -35,3 +35,4 @@ export async function fetchAgentStatus(signal?: AbortSignal): Promise<AgentStatu
   if (!res.ok) throw new Error("Failed to load agent status");
   return res.json();
 }
+

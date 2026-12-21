@@ -147,3 +147,4 @@ describe("EditPriceModal", () => {
     expect(onClose).toHaveBeenCalled();
   });
 });
+

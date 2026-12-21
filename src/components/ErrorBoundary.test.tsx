@@ -87,3 +87,4 @@ describe("ErrorBoundary", () => {
     expect(await screen.findByText("all good")).toBeInTheDocument();
   });
 });
+

@@ -215,3 +215,4 @@ describe("ResourcePreviewModal", () => {
     expect(screen.queryByRole("button", { name: /copy content hash/i })).not.toBeInTheDocument();
   });
 });
+

@@ -45,3 +45,4 @@ export function ErrorBanner({ message, onRetry }: Props) {
     </div>
   );
 }
+

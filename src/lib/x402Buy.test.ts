@@ -94,3 +94,4 @@ describe("purchaseResource (#219)", () => {
     expect(expectedNetworkPassphrase()).toContain("Test");
   });
 });
+

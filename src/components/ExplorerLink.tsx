@@ -29,3 +29,4 @@ export function ExplorerLink({ type, value, children, className = "" }: Props) {
     </a>
   );
 }
+

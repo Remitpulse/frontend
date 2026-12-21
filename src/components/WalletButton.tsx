@@ -74,3 +74,4 @@ export function WalletButton({ wallet }: Props) {
     </div>
   );
 }
+

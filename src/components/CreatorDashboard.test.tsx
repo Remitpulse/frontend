@@ -84,3 +84,4 @@ describe("CreatorDashboard", () => {
     expect(onTransferOwnership).toHaveBeenCalledWith(expect.objectContaining({ id: "1" }));
   });
 });
+

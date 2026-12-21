@@ -41,3 +41,4 @@ export function VerifiedOnChainBadge({ onchainStatus, className = "" }: Props) {
     </span>
   );
 }
+

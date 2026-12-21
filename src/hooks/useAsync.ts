@@ -61,3 +61,4 @@ export function useAsync<T>(
 
   return { status, data, error, retry };
 }
+

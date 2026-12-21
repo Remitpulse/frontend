@@ -38,3 +38,4 @@ export async function fetchAnalytics(apiKey: string): Promise<AnalyticsData> {
   if (!res.ok) throw new Error("Failed to load analytics");
   return res.json();
 }
+

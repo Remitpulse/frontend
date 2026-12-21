@@ -60,3 +60,4 @@ export function useTransferOwnership(resourceId: string, apiKey: string) {
 
   return { status, newOwner, error, networkWarning, transferOwnership };
 }
+

@@ -17,3 +17,4 @@ export function useAnalytics(apiKey: string) {
 
   return { data, loading, error };
 }
+

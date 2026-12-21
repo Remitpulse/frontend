@@ -234,3 +234,4 @@ export function RegisterModal({ resourceId, apiKey, onClose, onConfirmed }: Regi
     </div>
   );
 }
+

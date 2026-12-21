@@ -58,3 +58,4 @@ export function Toast({ message, onDismiss, duration = 2500, fallbackUrl }: Toas
     </div>
   );
 }
+

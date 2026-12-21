@@ -98,3 +98,4 @@ export function EditPriceModal({ resourceId, currentPrice, apiKey, onClose, onCo
     </div>
   );
 }
+
