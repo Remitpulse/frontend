@@ -1,8 +1,8 @@
 <div align="center">
-  <h1>⬡ AtriumMind — Frontend</h1>
+  <h1>⬡ Remitpulse — Frontend</h1>
   <p><strong>Advanced Stellar-powered knowledge vault marketplace</strong></p>
   <p>
-    <a href="https://github.com/bolu26/AtriumMind-frontend/actions"><img src="https://github.com/bolu26/AtriumMind-frontend/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="https://github.com/bolu26/Remitpulse-frontend/actions"><img src="https://github.com/bolu26/Remitpulse-frontend/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <img src="https://img.shields.io/badge/React-18-61dafb" alt="React 18">
     <img src="https://img.shields.io/badge/TypeScript-5-blue" alt="TypeScript">
     <img src="https://img.shields.io/badge/Stellar-Soroban-7D00FF" alt="Stellar">
@@ -12,9 +12,9 @@
 
 ---
 
-## What is AtriumMind?
+## What is Remitpulse?
 
-AtriumMind is a decentralised marketplace where creators publish **paywalled digital resources** — APIs, datasets, documents, and research — secured by **x402 Stellar micropayments** and **Soroban smart contracts**. Buyers pay once (or subscribe) and get on-chain proof of access.
+Remitpulse is a decentralised marketplace where creators publish **paywalled digital resources** — APIs, datasets, documents, and research — secured by **x402 Stellar micropayments** and **Soroban smart contracts**. Buyers pay once (or subscribe) and get on-chain proof of access.
 
 This repo is the **React/Vite web UI**.
 
@@ -25,10 +25,10 @@ Browser (React/Vite)
     │  Freighter wallet (Stellar)
     │  x402/fetch — payment over HTTP
     ▼
-AtriumMind-backend  (Express + Supabase)
+Remitpulse-backend  (Express + Supabase)
     │  Stellar Horizon RPC
     ▼
-AtriumMind-contracts  (Soroban — vault-registry, access-lease, subscription)
+Remitpulse-contracts  (Soroban — vault-registry, access-lease, subscription)
 ```
 
 ## Tech stack
@@ -49,8 +49,8 @@ AtriumMind-contracts  (Soroban — vault-registry, access-lease, subscription)
 
 ```bash
 # Prerequisites: Node 20+, pnpm
-git clone https://github.com/bolu26/AtriumMind-frontend
-cd AtriumMind-frontend
+git clone https://github.com/bolu26/Remitpulse-frontend
+cd Remitpulse-frontend
 pnpm install
 
 # Environment
@@ -125,8 +125,8 @@ All design tokens live as CSS custom properties in `src/index.css`.
 
 | Repo | Description |
 |---|---|
-| [AtriumMind-backend](https://github.com/bolu26/AtriumMind-backend) | Express API + Supabase |
-| [AtriumMind-contracts](https://github.com/bolu26/AtriumMind-contracts) | Soroban smart contracts |
+| [Remitpulse-backend](https://github.com/bolu26/Remitpulse-backend) | Express API + Supabase |
+| [Remitpulse-contracts](https://github.com/bolu26/Remitpulse-contracts) | Soroban smart contracts |
 
 ## License
 

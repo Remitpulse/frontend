@@ -1,4 +1,4 @@
-# Contributing to AtriumMind Frontend
+# Contributing to Remitpulse Frontend
 
 ## Setup
 

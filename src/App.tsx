@@ -143,7 +143,7 @@ export default function App() {
       {/* brand */}
       <div className="atrium-sidebar__brand">
         <div className="atrium-sidebar__logo">⬡</div>
-        <span className="atrium-sidebar__name">AtriumMind</span>
+        <span className="atrium-sidebar__name">Remitpulse</span>
       </div>
 
       {/* nav */}
@@ -293,7 +293,7 @@ export default function App() {
               <p style={{ fontSize: 13 }}>
                 {filters.search || filters.resourceType !== "all" || filters.verificationStatus !== "all"
                   ? "Try adjusting your filters."
-                  : "Be the first to publish a resource on AtriumMind."}
+                  : "Be the first to publish a resource on Remitpulse."}
               </p>
               {!(filters.search) && (
                 <button className="atrium-btn atrium-btn--primary" onClick={() => setShowPublish(true)}>

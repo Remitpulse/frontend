@@ -36,8 +36,8 @@ export default defineConfig(({ mode }) => {
         registerType: "autoUpdate",
         includeAssets: ["icon.svg"],
         manifest: {
-          name: "AtriumMind",
-          short_name: "AtriumMind",
+          name: "Remitpulse",
+          short_name: "Remitpulse",
           description:
             "Payment-protected vault for digital resources on Stellar using HTTP 402 and x402.",
           theme_color: "#4f46e5",
