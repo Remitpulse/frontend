@@ -2,7 +2,7 @@
   <h1>⬡ Remitpulse — Frontend</h1>
   <p><strong>Advanced Stellar-powered knowledge vault marketplace</strong></p>
   <p>
-    <a href="https://github.com/bolu26/Remitpulse-frontend/actions"><img src="https://github.com/bolu26/Remitpulse-frontend/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+    <a href="https://github.com/Remitpulse/frontend/actions"><img src="https://github.com/Remitpulse/frontend/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
     <img src="https://img.shields.io/badge/React-18-61dafb" alt="React 18">
     <img src="https://img.shields.io/badge/TypeScript-5-blue" alt="TypeScript">
     <img src="https://img.shields.io/badge/Stellar-Soroban-7D00FF" alt="Stellar">
@@ -43,23 +43,23 @@ Remitpulse-contracts  (Soroban — vault-registry, access-lease, subscription)
 | i18n | i18next (English + Español included) |
 | Testing | Vitest + React Testing Library |
 | Error tracking | Sentry |
-| Deployment | Vercel (via GitHub Actions) |
+| Deployment | Vercel (Git integration) |
 
 ## Quick start
 
 ```bash
-# Prerequisites: Node 20+, pnpm
-git clone https://github.com/bolu26/Remitpulse-frontend
-cd Remitpulse-frontend
-pnpm install
+# Prerequisites: Node 20+
+git clone https://github.com/Remitpulse/frontend
+cd frontend
+npm install --legacy-peer-deps
 
 # Environment
 cp .env.example .env
 # Edit .env — set VITE_API_URL to your backend, VITE_API_KEY if you're a publisher
 
-pnpm dev       # http://localhost:5173
-pnpm test      # unit tests
-pnpm build     # production build → dist/
+npm run dev      # http://localhost:5173
+npm test        # unit tests
+npm run build    # production build → dist/
 ```
 
 ## Docker
@@ -67,7 +67,7 @@ pnpm build     # production build → dist/
 ```bash
 docker build \
   --build-arg VITE_API_URL=https://api.yourdomain.com \
-  --build-arg VITE_NETWORK=mainnet \
+  --build-arg VITE_STELLAR_NETWORK=mainnet \
   -t remitpulse-frontend .
 
 docker run -p 8080:80 remitpulse-frontend
@@ -79,22 +79,12 @@ docker run -p 8080:80 remitpulse-frontend
 |---|---|---|
 | `VITE_API_URL` | ✅ | Backend API base URL |
 | `VITE_API_KEY` | Publisher only | API key for creator features |
-| `VITE_NETWORK` | ✅ | `testnet` or `mainnet` |
+| `VITE_STELLAR_NETWORK` | ✅ | `testnet` or `mainnet` |
 | `VITE_SENTRY_DSN` | ❌ | Sentry DSN for error tracking |
 
 ## Workflow
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full branch strategy and commit format.
-
-### CI/CD pipeline
-
-```
-Push to feat/* ──► CI (lint + typecheck + test)
-                         │
-Merge to dev   ──► CI + preview deploy
-                         │
-Merge to main  ──► CI + production deploy (Vercel)
-```
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Pull requests to `main` run CI and a dependency scan. Vercel deploys `main`.
 
 ## Design system
 
@@ -102,10 +92,10 @@ All design tokens live as CSS custom properties in `src/index.css`.
 
 | Token | Value | Use |
 |---|---|---|
-| `--atrium-bg` | `#0a0d14` | Page background |
-| `--atrium-surface` | `#111622` | Cards, sidebar |
-| `--atrium-violet` | `#7c5cfc` | Primary accent |
-| `--atrium-cyan` | `#22d3ee` | Secondary accent |
+| `--rp-bg` | `#0a0d14` | Page background |
+| `--rp-surface` | `#111622` | Cards, sidebar |
+| `--rp-violet` | `#7c5cfc` | Primary accent |
+| `--rp-cyan` | `#22d3ee` | Secondary accent |
 | `--font-display` | Sora | Headings, brand |
 | `--font-body` | Inter | Body copy |
 | `--font-mono` | JetBrains Mono | Addresses, prices |
@@ -125,8 +115,8 @@ All design tokens live as CSS custom properties in `src/index.css`.
 
 | Repo | Description |
 |---|---|
-| [Remitpulse-backend](https://github.com/bolu26/Remitpulse-backend) | Express API + Supabase |
-| [Remitpulse-contracts](https://github.com/bolu26/Remitpulse-contracts) | Soroban smart contracts |
+| [Remitpulse-backend](https://github.com/Remitpulse/backend) | Express API + Supabase |
+| [Remitpulse-contracts](https://github.com/Remitpulse/contracts) | Soroban smart contracts |
 
 ## License
 

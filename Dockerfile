@@ -1,16 +1,15 @@
 # ── Build stage ─────────────────────────────────────────────────────────────
 FROM node:20-alpine AS builder
-RUN npm install -g pnpm
 
 WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
+COPY package.json package-lock.json ./
+RUN npm ci --legacy-peer-deps
 
 COPY . .
 ARG VITE_API_URL
 ARG VITE_API_KEY
-ARG VITE_NETWORK=testnet
-RUN pnpm build
+ARG VITE_STELLAR_NETWORK=testnet
+RUN npm run build
 
 # ── Serve stage ──────────────────────────────────────────────────────────────
 FROM nginx:alpine
