@@ -1,4 +1,3 @@
-/// <reference path="../types/freighter.d.ts" />
 /**
  * In-browser x402 purchase flow (issue #219).
  *
@@ -178,7 +177,8 @@ export async function purchaseResource(
 
   // Best-effort settlement tx hash from the x402 response header.
   let txHash: string | undefined;
-  const settleHeader = res.headers.get("x-payment-response");
+  const settleHeader =
+    res.headers.get("payment-response") ?? res.headers.get("x-payment-response");
   if (settleHeader) {
     try {
       const settle = decodePaymentResponseHeader(settleHeader);

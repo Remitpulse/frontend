@@ -16,6 +16,8 @@ jobs:
         with:
           node-version: 20
       - run: npm install --legacy-peer-deps
+      - name: Test
+        run: npm test
       - name: Build
         env:
           VITE_API_URL: ${{ vars.TESTNET_API_URL || 'http://localhost:4021' }}

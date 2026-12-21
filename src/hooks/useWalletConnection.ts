@@ -16,7 +16,7 @@ const STORAGE_KEY = "remitpulse-wallet";
  * Manages Freighter wallet connection with localStorage persistence.
  *
  * On mount it reads any previously stored address and re-validates it with
- * Freighter (isConnected + getPublicKey). If Freighter confirms the same
+ * Freighter (getAddress). If Freighter confirms the same
  * address the session is silently restored; if not the stored value is
  * cleared and the user sees the "Connect wallet" button.
  *
@@ -40,28 +40,14 @@ export function useWalletConnection(): WalletState {
     // Validate the stored address is still live in Freighter
     async function restore() {
       try {
-        const api = window.freighterApi;
-        if (!api) {
-          // Extension not installed — clear stale storage and stay disconnected
-          localStorage.removeItem(STORAGE_KEY);
-          setStatus("disconnected");
-          return;
-        }
-
-        const connected = await api.isConnected();
-        if (!connected) {
-          localStorage.removeItem(STORAGE_KEY);
-          setStatus("disconnected");
-          return;
-        }
-
-        const liveAddress = await api.getPublicKey();
+        const freighter = await import("@stellar/freighter-api");
+        const { address: liveAddress } = await freighter.getAddress();
         if (liveAddress && liveAddress === stored) {
           // Same account — restore silently
           setAddress(liveAddress);
           setStatus("connected");
         } else {
-          // Different account or empty — clear and let user reconnect
+          // Not installed, not allowed, or a different account
           localStorage.removeItem(STORAGE_KEY);
           setStatus("disconnected");
         }
@@ -79,24 +65,18 @@ export function useWalletConnection(): WalletState {
   const connect = useCallback(async () => {
     setError(null);
 
-    const api = window.freighterApi;
-    if (!api) {
-      setError("Freighter wallet not found. Please install the Freighter browser extension.");
-      setStatus("error");
-      return;
-    }
-
     try {
-      const connected = await api.isConnected();
-      if (!connected) {
-        setError("Freighter is not connected. Open the extension and unlock your wallet.");
+      const freighter = await import("@stellar/freighter-api");
+      const { isConnected } = await freighter.isConnected();
+      if (!isConnected) {
+        setError("Freighter wallet not found. Install the Freighter browser extension.");
         setStatus("error");
         return;
       }
 
-      const publicKey = await api.getPublicKey();
-      if (!publicKey) {
-        setError("Could not retrieve public key from Freighter.");
+      const { address: publicKey, error: accessError } = await freighter.requestAccess();
+      if (accessError || !publicKey) {
+        setError(accessError?.message ?? "Could not get your address from Freighter.");
         setStatus("error");
         return;
       }
