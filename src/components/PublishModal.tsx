@@ -66,8 +66,8 @@ export function PublishModal({ apiKey, onClose, onPublished }: Props) {
           </div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Published!</h3>
           <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            Your resource has been submitted for verification. Once verified, you can register it
-            on-chain.
+            Open My Vault and choose Verify to list it in the catalog. Verification costs a small USDC
+            fee.
           </p>
           <button
             onClick={onClose}

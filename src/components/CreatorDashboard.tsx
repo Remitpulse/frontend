@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { useAsync } from "../hooks/useAsync.js";
 import { ErrorBanner } from "./ErrorBanner.js";
 import { ResourceGridSkeleton } from "./ResourceCardSkeleton.js";
@@ -16,6 +16,8 @@ export interface DashboardResource {
   onchainTxHash?: string;
   listed: boolean;
   accessUrl: string;
+  description?: string | null;
+  externalUrl?: string | null;
 }
 
 interface Props {
@@ -41,6 +43,22 @@ export function CreatorDashboard({ apiKey, onEditPrice, onTransferOwnership, onR
   );
 
   const resources = data ?? [];
+  const [verifying, setVerifying] = useState("");
+  const [verifyError, setVerifyError] = useState("");
+
+  async function handleVerify(resource: DashboardResource) {
+    setVerifying(resource.id);
+    setVerifyError("");
+    try {
+      const { verifyResource } = await import("../lib/verifyResource.js");
+      await verifyResource(resource, apiKey);
+      retry();
+    } catch (err) {
+      setVerifyError(err instanceof Error ? err.message : "Verification failed.");
+    } finally {
+      setVerifying("");
+    }
+  }
   const isLoading = status === "idle" || status === "loading";
 
   const summary = useMemo(() => {
@@ -83,6 +101,10 @@ export function CreatorDashboard({ apiKey, onEditPrice, onTransferOwnership, onR
             verified but not yet registered on-chain.
           </p>
         </div>
+      )}
+
+      {verifyError && (
+        <p role="alert" className="text-sm text-red-600">{verifyError}</p>
       )}
 
       {/* Owned resource list */}
@@ -155,6 +177,15 @@ export function CreatorDashboard({ apiKey, onEditPrice, onTransferOwnership, onR
                 </td>
                 <td className="px-4 py-3 text-right">
                   <div className="flex justify-end gap-1.5">
+                    {r.verificationStatus === "pending" && (
+                      <button
+                        onClick={() => handleVerify(r)}
+                        disabled={verifying !== ""}
+                        className="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                      >
+                        {verifying === r.id ? "Verifying…" : "Verify (0.10 USDC)"}
+                      </button>
+                    )}
                     {needsRegistration(r) && (
                       <button
                         onClick={() => onRegister(r)}
