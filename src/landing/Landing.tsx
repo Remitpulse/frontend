@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon, passStyle, Seal } from "../components/ui.js";
-import { explorerContractUrl, IS_TESTNET } from "../lib/stellarExplorer.js";
-import { fetchRegistryStatus } from "../api/resources.js";
+import { IS_TESTNET } from "../lib/stellarExplorer.js";
 import { prefersStill } from "./engine.js";
 import { Film } from "./Film.js";
 import { SealFinale } from "./SealFinale.js";
@@ -262,15 +261,6 @@ function Machines() {
 
 function Trust() {
   const { t } = useTranslation();
-  const [contract, setContract] = useState("");
-
-  useEffect(() => {
-    // Only used for a link, so a sleeping server simply means no link.
-    Promise.resolve()
-      .then(() => fetchRegistryStatus())
-      .then((status) => setContract(status.contractId ?? ""))
-      .catch(() => undefined);
-  }, []);
 
   return (
     <section className="lp-section">
@@ -283,27 +273,6 @@ function Trust() {
         <div>
           <dt>{t("landing.trust_check_title")}</dt>
           <dd>{t("landing.trust_check_body")}</dd>
-        </div>
-        <div>
-          <dt>{t("landing.trust_code_title")}</dt>
-          <dd>
-            {t("landing.trust_code_body")}
-            <span className="lp-links">
-              <a className="rp-link" href={GITHUB} target="_blank" rel="noopener noreferrer">
-                {t("landing.see_code")} <Icon name="external" size={16} />
-              </a>
-              {contract && (
-                <a
-                  className="rp-link"
-                  href={explorerContractUrl(contract)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {t("landing.see_registry")} <Icon name="external" size={16} />
-                </a>
-              )}
-            </span>
-          </dd>
         </div>
       </dl>
     </section>
