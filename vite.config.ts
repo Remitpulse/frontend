@@ -43,7 +43,7 @@ export default defineConfig(({ mode }) => {
           theme_color: "#0071e3",
           background_color: "#f2f2f7",
           display: "standalone",
-          start_url: "/",
+          start_url: "/app",
           icons: [
             {
               src: "icon.svg",
