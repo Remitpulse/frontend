@@ -1,47 +1,92 @@
 {
-  "app": {
-    "title": "Remitpulse",
-    "tab_catalog": "Catálogo",
-    "tab_purchases": "Compras",
-    "tab_leaderboard": "Clasificación",
-    "tab_agent": "Agente",
-    "tab_dashboard": "Panel",
-    "tab_analytics": "Mis Analíticas",
+  "nav": {
+    "label": "Navegación principal",
+    "catalog": "Catálogo",
+    "leaderboard": "Ranking",
+    "purchases": "Compras",
+    "agent": "Agente",
+    "dashboard": "Mi bóveda"
+  },
+  "hero": {
+    "title": "Un pago lo abre.",
+    "body": "Compra archivos y enlaces de creadores independientes con USDC. El dinero va directo a su billetera Stellar.",
+    "browse": "Ver el catálogo",
+    "publish": "Vende lo tuyo",
+    "steps_label": "Cómo funciona la compra",
+    "step": "Paso {{number}}",
+    "choose_title": "Elige un recurso",
+    "choose_body": "Mira el precio, el creador y sus verificaciones antes de pagar.",
+    "pay_title": "Paga en USDC",
+    "pay_body": "Apruébalo una vez en tu billetera Freighter.",
+    "open_title": "Ábrelo",
+    "open_body": "El enlace o archivo se desbloquea en cuanto se liquida el pago."
+  },
+  "account": {
+    "menu": "Más opciones",
+    "connect": "Conectar billetera",
+    "disconnect": "Desconectar billetera",
+    "become_creator": "Hazte creador",
     "publish": "Publicar",
-    "theme_light": "Claro",
-    "theme_dark": "Oscuro",
-    "registry_unavailable": "Estado del registro no disponible",
-    "registry_count": "Registro: {{count}} recurso(s) registrados en cadena"
+    "publish_long": "Publicar un recurso",
+    "sign_out": "Salir de creador",
+    "light": "Usar modo claro",
+    "dark": "Usar modo oscuro"
   },
   "catalog": {
+    "title": "Catálogo",
+    "onchain_one": "{{count}} recurso registrado en Stellar",
+    "onchain_other": "{{count}} recursos registrados en Stellar",
+    "registry_retry": "Registro no disponible. Reintentar",
+    "search": "Buscar recursos",
+    "type": "Tipo de recurso",
+    "all": "Todos",
+    "files": "Archivos",
+    "links": "Enlaces",
+    "file": "Archivo",
+    "link": "Enlace",
+    "status": "Estado de verificación",
+    "any_status": "Cualquier estado",
+    "min": "Mín. $",
+    "max": "Máx. $",
+    "min_label": "Precio mínimo en USDC",
+    "max_label": "Precio máximo en USDC",
+    "clear": "Borrar",
+    "clear_filters": "Borrar filtros",
+    "failed": "No se pudo cargar el catálogo.",
+    "no_matches": "Ningún recurso coincide con tus filtros.",
     "empty_title": "El catálogo está vacío",
-    "empty_description": "Aún no se han publicado recursos. Sea el primero en compartir los suyos con el mundo.",
+    "empty_description": "Aún no se ha publicado ningún recurso. El tuyo puede ser el primero.",
     "publish_cta": "Publicar un recurso",
-    "no_matches": "Ningún recurso coincide con sus filtros.",
-    "clear_filters": "Limpiar filtros",
-    "preview": "Vista previa",
-    "buy": "Comprar",
-    "copy_url": "Copiar URL",
-    "owner": "Propietario",
-    "copied_toast": "URL del recurso copiada al portapapeles",
-    "clipboard_fallback": "Portapapeles no disponible — copie la URL a continuación:"
+    "preview": "Ver",
+    "buy": "Comprar"
+  },
+  "status": {
+    "verified": "Verificado",
+    "pending": "Pendiente",
+    "rejected": "Rechazado",
+    "registered": "En la cadena",
+    "offchain": "Fuera de la cadena"
   },
   "leaderboard": {
-    "title": "Clasificación de Creadores",
-    "description": "Los mejores creadores clasificados por USDC ganado"
+    "title": "Ranking",
+    "description": "Creadores ordenados por los USDC que han ganado."
+  },
+  "purchases": {
+    "title": "Compras",
+    "description": "Todos los pagos de una billetera, con su recibo."
   },
   "agent": {
-    "title": "Agente de Verificación",
-    "description": "Estadísticas en vivo y actividad del agente de verificación de originalidad de Remitpulse"
+    "title": "Agente de verificación",
+    "description": "Comprueba la originalidad de cada recurso antes de publicarlo en el catálogo."
   },
-  "error_boundary": {
-    "title": "Algo salió mal",
-    "description": "Ocurrió un error inesperado. Intente recargar la página o haga clic en el botón para reintentar.",
-    "reload": "Recargar"
+  "dashboard": {
+    "title": "Mi bóveda",
+    "description": "Verifica, registra y pon precio a lo que publicas.",
+    "view": "Vista de mi bóveda",
+    "resources": "Recursos",
+    "analytics": "Analítica"
   },
   "language": {
-    "switch_to": "English",
-    "label": "Idioma"
+    "switch_to": "English"
   }
 }
-

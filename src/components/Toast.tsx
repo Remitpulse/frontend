@@ -10,7 +10,7 @@ interface ToastProps {
 }
 
 /**
- * A transient confirmation toast pinned to the bottom-right of the screen.
+ * A transient confirmation toast that drops in below the top bar.
  * Auto-dismisses after `duration` ms. When a `fallbackUrl` is provided the
  * toast stays longer and renders the URL in a selectable input so the user
  * can copy it manually.
@@ -41,7 +41,7 @@ export function Toast({ message, onDismiss, duration = 2500, fallbackUrl }: Toas
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-6 right-6 z-50 flex max-w-sm flex-col gap-2 rounded-lg bg-gray-900 px-4 py-3 text-sm font-medium text-white shadow-lg dark:bg-gray-100 dark:text-gray-900"
+      className="rp-toast rp-glass"
     >
       <span>{message}</span>
       {fallbackUrl && (
@@ -52,7 +52,7 @@ export function Toast({ message, onDismiss, duration = 2500, fallbackUrl }: Toas
           value={fallbackUrl}
           onClick={handleSelectAll}
           aria-label="Resource URL"
-          className="w-full rounded border border-gray-600 bg-gray-800 px-2 py-1 text-xs text-gray-200 outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 dark:border-gray-300 dark:bg-gray-200 dark:text-gray-800"
+          className="rp-input rp-mono"
         />
       )}
     </div>

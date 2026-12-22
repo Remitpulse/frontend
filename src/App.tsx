@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useCallback } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EditPriceModal }         from "./components/EditPriceModal.js";
 import { TransferOwnershipModal } from "./components/TransferOwnershipModal.js";
@@ -15,8 +15,10 @@ import { PublishModal }           from "./components/PublishModal.js";
 import { PurchasesDashboard }     from "./components/PurchasesDashboard.js";
 import { BuyModal }               from "./components/BuyModal.js";
 import { CatalogStaleBanner }     from "./components/CatalogStaleBanner.js";
-import { LanguageSwitcher }       from "./components/LanguageSwitcher.js";
-import { ExplorerLink }           from "./components/ExplorerLink.js";
+import { Hero }                   from "./components/Hero.js";
+import { ResourcePass }           from "./components/ResourcePass.js";
+import { AccountMenu }            from "./components/AccountMenu.js";
+import { EmptyState, Icon, Notice, Segmented } from "./components/ui.js";
 import { useTheme }               from "./hooks/useTheme.js";
 import { useAsync }               from "./hooks/useAsync.js";
 import { useCatalog }             from "./hooks/useCatalog.js";
@@ -49,7 +51,7 @@ type ActiveModal =
   | { kind: "buy";                resource: Resource }
   | null;
 
-type Tab = "catalog" | "dashboard" | "analytics" | "leaderboard" | "purchases" | "agent";
+type Tab = "catalog" | "dashboard" | "leaderboard" | "purchases" | "agent";
 
 /* ─── constants ─────────────────────────────────────────────────────────── */
 
@@ -61,28 +63,14 @@ const DEFAULT_FILTERS: CatalogFilters = {
   resourceType: "all",
 };
 
-/* ─── icon helpers ──────────────────────────────────────────────────────── */
-const NavIcons: Record<Tab, React.ReactNode> = {
-  catalog:     <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><rect x="1" y="1" width="7" height="7" rx="1.5"/><rect x="10" y="1" width="7" height="7" rx="1.5"/><rect x="1" y="10" width="7" height="7" rx="1.5"/><rect x="10" y="10" width="7" height="7" rx="1.5"/></svg>,
-  dashboard:   <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M2 9a7 7 0 1 0 14 0A7 7 0 0 0 2 9Z"/><path d="M9 9V5M9 9l3 3"/></svg>,
-  analytics:   <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M2 16 6 9l3 4 3-6 4 7"/></svg>,
-  purchases:   <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M3 3h12l-1.5 9H4.5L3 3ZM6 14.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0ZM11 14.5a.5.5 0 1 1 1 0 .5.5 0 0 1-1 0Z"/></svg>,
-  leaderboard: <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><path d="M9 2v14M5 6v10M13 4v12"/></svg>,
-  agent:       <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}><circle cx="9" cy="7" r="4"/><path d="M1 17c0-4 3.6-7 8-7s8 3 8 7"/></svg>,
-};
-
-/* ─── status tag ────────────────────────────────────────────────────────── */
-function StatusTag({ status, type }: { status: string; type: "verify" | "chain" }) {
-  const cls = type === "verify"
-    ? status === "verified"  ? "rp-card__tag--verified"
-    : status === "rejected"  ? "rp-card__tag--rejected"
-    :                          "rp-card__tag--pending"
-    : status === "registered"? "rp-card__tag--onchain"
-    : status === "failed"    ? "rp-card__tag--rejected"
-    : status === "pending"   ? "rp-card__tag--pending"
-    :                          "rp-card__tag--gray";
-  const label = type === "chain" && status === "none" ? "off-chain" : status;
-  return <span className={`rp-card__tag ${cls}`}>{label}</span>;
+/** Waits until typing pauses, so each keystroke does not reload the catalog. */
+function useSettled<T>(value: T, delay = 250): T {
+  const [settled, setSettled] = useState(value);
+  useEffect(() => {
+    const timer = setTimeout(() => setSettled(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+  return settled;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -95,13 +83,21 @@ export default function App() {
   const [overrides, setOverrides]       = useState<Record<string, Partial<Resource>>>({});
   const [tab, setTab]                   = useState<Tab>("catalog");
   const [showPublish, setShowPublish]   = useState(false);
-  const [sidebarOpen, setSidebarOpen]   = useState(false);
+  const [vaultView, setVaultView]       = useState<"resources" | "analytics">("resources");
+  const catalogRef                      = useRef<HTMLElement>(null);
   const { theme, toggleTheme }          = useTheme();
   const wallet                          = useWalletConnection();
   const publisher                       = usePublisherKey();
   const API_KEY                         = publisher.apiKey;
   const [showSignIn, setShowSignIn]     = useState(false);
-  const { t }                           = useTranslation();
+  const { t, i18n }                     = useTranslation();
+
+  const hasFilters = Boolean(filters.search || filters.resourceType !== "all" ||
+    filters.verificationStatus !== "all" || filters.minPrice || filters.maxPrice);
+
+  /* Typing waits for a pause; clearing the filters applies at once. */
+  const settledFilters = useSettled(filters);
+  const activeFilters = hasFilters ? settledFilters : DEFAULT_FILTERS;
 
   /* catalog */
   const {
@@ -111,7 +107,7 @@ export default function App() {
     retry: retryResources,
     stale: catalogStale,
     syncedAt: catalogSyncedAt,
-  } = useCatalog<Resource>(filters);
+  } = useCatalog<Resource>(activeFilters);
 
   /* registry stats */
   const {
@@ -138,264 +134,195 @@ export default function App() {
     }
   }
 
-  const isLoading = resourcesStatus === "idle" || resourcesStatus === "loading";
+  const waiting = hasFilters && settledFilters !== filters;
+  const isLoading = waiting || resourcesStatus === "idle" || resourcesStatus === "loading";
   const registryCount = registryData?.resourceCount ?? null;
 
-  /* ── Sidebar ─────────────────────────────────────────────────────────── */
-  const renderSidebar = () => (
-    <aside className={`rp-sidebar ${sidebarOpen ? "rp-sidebar--open" : ""}`}>
-      {/* brand */}
-      <div className="rp-sidebar__brand">
-        <div className="rp-sidebar__logo">⬡</div>
-        <span className="rp-sidebar__name">Remitpulse</span>
-      </div>
+  const tabs: Tab[] = ["catalog", "leaderboard", "purchases", "agent"];
+  if (API_KEY) tabs.push("dashboard");
 
-      {/* nav */}
-      <nav className="rp-sidebar__nav" role="navigation" aria-label="Main navigation">
-        <div className="rp-nav-label">Marketplace</div>
-        {(["catalog", "leaderboard", "purchases", "agent"] as Tab[]).map((t) => (
-          <button key={t} className={`rp-nav-item ${tab === t ? "rp-nav-item--active" : ""}`}
-            onClick={() => { setTab(t); setSidebarOpen(false); }}>
-            {NavIcons[t]} {t.charAt(0).toUpperCase() + t.slice(1)}
-          </button>
-        ))}
+  function openTab(next: Tab) {
+    setTab(next);
+    window.scrollTo?.({ top: 0 });
+  }
 
-        {API_KEY && (
-          <div className="rp-nav-group">
-            <div className="rp-nav-label">Creator</div>
-            {(["dashboard", "analytics"] as Tab[]).map((t) => (
-              <button key={t} className={`rp-nav-item ${tab === t ? "rp-nav-item--active" : ""}`}
-                onClick={() => { setTab(t); setSidebarOpen(false); }}>
-                {NavIcons[t]} {t.charAt(0).toUpperCase() + t.slice(1)}
-              </button>
-            ))}
-            <button className="rp-nav-item" onClick={() => { setShowPublish(true); setSidebarOpen(false); }}>
-              <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}>
-                <path d="M9 2v14M2 9h14"/>
-              </svg>
-              Publish Resource
-            </button>
-          </div>
-        )}
-        {API_KEY ? (
-          <button className="rp-nav-item" onClick={() => { publisher.signOut(); setTab("catalog"); setSidebarOpen(false); }}>
-            Sign out of creator
+  function startPublishing() {
+    if (API_KEY) setShowPublish(true);
+    else setShowSignIn(true);
+  }
+
+  const renderTabs = () => tabs.map((name) => (
+    <button key={name} type="button" aria-current={tab === name ? "page" : undefined}
+      onClick={() => openTab(name)}>
+      <Icon name={name} size={20} />
+      {t(`nav.${name}`)}
+    </button>
+  ));
+
+  /* ── Bars ────────────────────────────────────────────────────────────── */
+  const renderBar = () => (
+    <header className="rp-bar rp-glass">
+      <span className="rp-brand"><img src="/icon.svg" alt="" />Remitpulse</span>
+      <nav className="rp-tabs" aria-label={t("nav.label")}>{renderTabs()}</nav>
+      <div className="rp-bar__end">
+        {wallet.status === "connected" ? (
+          <button type="button" className="rp-btn" onClick={() => openTab("purchases")}>
+            <span className="rp-dot" />
+            {`${wallet.address!.slice(0, 4)}…${wallet.address!.slice(-4)}`}
           </button>
         ) : (
-          <button className="rp-nav-item" onClick={() => { setShowSignIn(true); setSidebarOpen(false); }}>
-            Become a creator
+          <button type="button" className="rp-btn rp-btn--primary" onClick={wallet.connect}>
+            {t("account.connect")}
           </button>
         )}
-      </nav>
-
-      {/* bottom: registry counter + wallet */}
-      <div className="rp-sidebar__bottom">
-        {registryCount !== null && (
-          <div style={{ padding: "6px 10px", fontSize: 11, color: "var(--rp-text-muted)" }}>
-            <span style={{ color: "var(--rp-violet-hi)", fontWeight: 600 }}>{registryCount}</span>
-            {" "}resource{registryCount !== 1 ? "s" : ""} on-chain
-          </div>
-        )}
-        <button className="rp-wallet-btn" onClick={wallet.status === "connected" ? wallet.disconnect : wallet.connect}
-          style={{ width: "100%", justifyContent: "flex-start" }}>
-          <span className={`rp-wallet-dot ${wallet.status === "connected" ? "rp-wallet-dot--connected" : "rp-wallet-dot--disconnected"}`} />
-          {wallet.status === "connected"
-            ? `${wallet.address!.slice(0, 6)}…${wallet.address!.slice(-4)}`
-            : "Connect Wallet"}
-        </button>
-        <button className="rp-nav-item" onClick={toggleTheme}>
-          <svg className="rp-nav-item__icon" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={1.8}>
-            {theme === "dark"
-              ? <><circle cx="9" cy="9" r="4"/><path d="M9 1v2M9 15v2M1 9h2M15 9h2M3.5 3.5l1.5 1.5M13 13l1.5 1.5M13 3.5 11.5 5M4.5 13 3 14.5"/></>
-              : <path d="M13.5 10.5A5 5 0 0 1 6.5 3.5a7 7 0 1 0 7 7Z"/>}
-          </svg>
-          {theme === "dark" ? "Light mode" : "Dark mode"}
-        </button>
-        {wallet.error && (
-          <div role="alert" style={{ padding: "4px 10px", fontSize: 11, color: "#f87171" }}>{wallet.error}</div>
-        )}
-        <LanguageSwitcher />
-      </div>
-    </aside>
-  );
-
-  /* ── Topbar ──────────────────────────────────────────────────────────── */
-  const tabTitles: Record<Tab, string> = {
-    catalog: "Resource Catalog", dashboard: "My Vault", analytics: "Analytics",
-    purchases: "My Purchases", leaderboard: "Leaderboard", agent: "AI Agent",
-  };
-
-  const renderTopbar = () => (
-    <header className="rp-topbar">
-      {/* mobile hamburger */}
-      <button className="rp-btn rp-btn--ghost rp-btn--sm rp-menu-btn"
-        onClick={() => setSidebarOpen(!sidebarOpen)}
-        aria-label="Toggle menu">
-        ☰
-      </button>
-      <span className="rp-topbar__title">{tabTitles[tab]}</span>
-      <div className="rp-topbar__actions">
-        {registryStatus === "error" && (
-          <button className="rp-btn rp-btn--ghost rp-btn--sm" onClick={retryRegistry}>
-            ⚠ Retry registry
-          </button>
-        )}
-        {API_KEY && (
-          <button className="rp-btn rp-btn--primary rp-btn--sm" onClick={() => setShowPublish(true)}>
-            + Publish
-          </button>
-        )}
+        <AccountMenu
+          dark={theme === "dark"}
+          onToggleTheme={toggleTheme}
+          onToggleLanguage={() => i18n.changeLanguage(i18n.language === "en" ? "es" : "en")}
+          signedIn={Boolean(API_KEY)}
+          onCreator={() => setShowSignIn(true)}
+          onPublish={() => setShowPublish(true)}
+          onSignOut={() => { publisher.signOut(); openTab("catalog"); }}
+          onDisconnect={wallet.status === "connected" ? wallet.disconnect : undefined} />
       </div>
     </header>
   );
 
-  const hasFilters = Boolean(filters.search || filters.resourceType !== "all" ||
-    filters.verificationStatus !== "all" || filters.minPrice || filters.maxPrice);
-
-  /* ── Catalog tab ─────────────────────────────────────────────────────── */
+  /* ── Catalog ─────────────────────────────────────────────────────────── */
   const renderCatalog = () => (
     <>
-      {catalogStale && resourcesStatus === "success" && <CatalogStaleBanner syncedAt={catalogSyncedAt} />}
+      <Hero onPublish={startPublishing}
+        onBrowse={() => catalogRef.current?.scrollIntoView?.({ behavior: "smooth" })} />
 
-      {/* search bar */}
-      <div className="rp-search">
-        <div className="rp-search__field">
-          <svg className="rp-search__icon" width="14" height="14" fill="none" viewBox="0 0 18 18" stroke="currentColor" strokeWidth={2}>
-            <circle cx="7.5" cy="7.5" r="5.5"/><path d="M13 13l3 3"/>
-          </svg>
-          <input className="rp-input rp-search__input" aria-label="Search resources" placeholder="Search resources…"
-            value={filters.search}
-            onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))} />
+      <section ref={catalogRef} className="rp-catalog" aria-labelledby="catalog-title">
+        <div className="rp-page__head">
+          <div>
+            <h2 id="catalog-title" className="rp-section-title">{t("catalog.title")}</h2>
+            {registryCount !== null && <p>{t("catalog.onchain", { count: registryCount })}</p>}
+            {registryStatus === "error" && (
+              <button type="button" className="rp-link" onClick={retryRegistry}>
+                {t("catalog.registry_retry")}
+              </button>
+            )}
+          </div>
+          {API_KEY && (
+            <button type="button" className="rp-btn" onClick={() => setShowPublish(true)}>
+              <Icon name="plus" size={18} />{t("account.publish")}
+            </button>
+          )}
         </div>
-        <select className="rp-input rp-select" style={{ width: "auto", flexShrink: 0 }}
-          value={filters.resourceType}
-          onChange={(e) => setFilters((f) => ({ ...f, resourceType: e.target.value as "all" | "file" | "link" }))}>
-          <option value="all">All types</option>
-          <option value="file">Files</option>
-          <option value="link">Links</option>
-        </select>
-        <select className="rp-input rp-select" style={{ width: "auto", flexShrink: 0 }}
-          value={filters.verificationStatus}
-          onChange={(e) => setFilters((f) => ({ ...f, verificationStatus: e.target.value as "all" | "verified" | "pending" | "rejected" }))}>
-          <option value="all">All status</option>
-          <option value="verified">Verified</option>
-          <option value="pending">Pending</option>
-          <option value="rejected">Rejected</option>
-        </select>
-        <input className="rp-input" style={{ width: 90 }} placeholder="Min $"
-          value={filters.minPrice}
-          onChange={(e) => setFilters((f) => ({ ...f, minPrice: e.target.value }))} />
-        <input className="rp-input" style={{ width: 90 }} placeholder="Max $"
-          value={filters.maxPrice}
-          onChange={(e) => setFilters((f) => ({ ...f, maxPrice: e.target.value }))} />
-        {hasFilters && filteredResources.length > 0 && (
-          <button className="rp-btn rp-btn--ghost rp-btn--sm" onClick={() => setFilters(DEFAULT_FILTERS)}>
-            Clear
-          </button>
-        )}
-        {resourcesStatus === "success" && (
-          <span style={{ fontSize: 12, color: "var(--rp-text-muted)", marginLeft: "auto" }}>
-            {filteredResources.length} resource{filteredResources.length !== 1 ? "s" : ""}
-          </span>
-        )}
-      </div>
 
-      {isLoading && <ResourceGridSkeleton count={6} />}
-      {resourcesStatus === "error" && <ErrorBanner message={resourcesError ?? "Failed to load"} onRetry={retryResources} />}
+        <div className="rp-filters">
+          <div className="rp-search">
+            <Icon name="search" size={19} />
+            <input className="rp-input" type="search" aria-label={t("catalog.search")}
+              placeholder={t("catalog.search")} value={filters.search}
+              onChange={(e) => setFilters((f) => ({ ...f, search: e.target.value }))} />
+          </div>
+          <Segmented label={t("catalog.type")} value={filters.resourceType ?? "all"}
+            onChange={(resourceType) => setFilters((f) => ({ ...f, resourceType }))}
+            options={[
+              { value: "all", label: t("catalog.all") },
+              { value: "file", label: t("catalog.files") },
+              { value: "link", label: t("catalog.links") },
+            ]} />
+          <select className="rp-input" aria-label={t("catalog.status")} value={filters.verificationStatus}
+            onChange={(e) => setFilters((f) => ({ ...f, verificationStatus: e.target.value as CatalogFilters["verificationStatus"] }))}>
+            <option value="all">{t("catalog.any_status")}</option>
+            <option value="verified">{t("status.verified")}</option>
+            <option value="pending">{t("status.pending")}</option>
+            <option value="rejected">{t("status.rejected")}</option>
+          </select>
+          <input className="rp-input rp-input--price" inputMode="decimal" aria-label={t("catalog.min_label")}
+            placeholder={t("catalog.min")} value={filters.minPrice}
+            onChange={(e) => setFilters((f) => ({ ...f, minPrice: e.target.value }))} />
+          <input className="rp-input rp-input--price" inputMode="decimal" aria-label={t("catalog.max_label")}
+            placeholder={t("catalog.max")} value={filters.maxPrice}
+            onChange={(e) => setFilters((f) => ({ ...f, maxPrice: e.target.value }))} />
+          {hasFilters && filteredResources.length > 0 && (
+            <button type="button" className="rp-btn rp-btn--plain" onClick={() => setFilters(DEFAULT_FILTERS)}>
+              {t("catalog.clear")}
+            </button>
+          )}
+        </div>
 
-      {resourcesStatus === "success" && (
-        filteredResources.length === 0
-          ? <div className="rp-empty">
-              <div className="rp-empty__icon">🗄</div>
-              {hasFilters ? (
-                <>
-                  <div className="rp-empty__title">No resources match your filters.</div>
-                  <button className="rp-btn rp-btn--primary" onClick={() => setFilters(DEFAULT_FILTERS)}>
-                    Clear filters
-                  </button>
-                </>
-              ) : (
-                <>
-                  <div className="rp-empty__title">The catalog is empty</div>
-                  <p style={{ fontSize: 13 }}>No resources have been published yet.</p>
-                  <button className="rp-btn rp-btn--primary"
-                    onClick={() => (API_KEY ? setShowPublish(true) : setShowSignIn(true))}>
-                    Publish a resource
-                  </button>
-                </>
-              )}
-            </div>
-          : <div className="rp-resource-grid">
-              {filteredResources.map((r) => (
-                <article key={r.id} className="rp-resource-card">
-                  <div className="rp-resource-card__header">
-                    <div className="rp-resource-card__title">{r.title}</div>
-                    <div className="rp-resource-card__price">{r.price} USDC</div>
-                  </div>
-                  {r.publisherName && (
-                    <div className="rp-resource-card__publisher">by {r.publisherName}</div>
-                  )}
-                  <div className="rp-resource-card__tags">
-                    <StatusTag status={r.verificationStatus} type="verify" />
-                    <StatusTag status={r.onchainStatus}      type="chain"  />
-                    {r.onchainStatus === "registered" && r.onchainTxHash && (
-                      <ExplorerLink type="tx" value={r.onchainTxHash}
-                        className="rp-card__tag rp-card__tag--onchain">
-                        View tx ↗
-                      </ExplorerLink>
-                    )}
-                  </div>
-                  <div className="rp-resource-card__footer">
-                    <ExplorerLink type="account" value={r.walletAddress}
-                      className="rp-resource-card__addr">
-                      {r.walletAddress}
-                    </ExplorerLink>
-                    <div className="rp-resource-card__actions">
-                      <button className="rp-btn rp-btn--ghost rp-btn--sm"
-                        onClick={() => setActiveModal({ kind: "preview", resource: r })}>
-                        Preview
-                      </button>
-                      <button className="rp-btn rp-btn--buy rp-btn--sm"
-                        onClick={() => setActiveModal({ kind: "buy", resource: r })}>
-                        Buy
-                      </button>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-      )}
+        {catalogStale && resourcesStatus === "success" && <CatalogStaleBanner syncedAt={catalogSyncedAt} />}
+        {isLoading && <ResourceGridSkeleton count={3} />}
+        {!isLoading && resourcesStatus === "error" && (
+          <ErrorBanner message={resourcesError ?? t("catalog.failed")} onRetry={retryResources} />
+        )}
+        {!isLoading && resourcesStatus === "success" && filteredResources.length === 0 && (
+          hasFilters ? (
+            <EmptyState title={t("catalog.no_matches")}
+              action={
+                <button type="button" className="rp-btn rp-btn--primary" onClick={() => setFilters(DEFAULT_FILTERS)}>
+                  {t("catalog.clear_filters")}
+                </button>
+              } />
+          ) : (
+            <EmptyState title={t("catalog.empty_title")}
+              action={
+                <button type="button" className="rp-btn rp-btn--primary" onClick={startPublishing}>
+                  {t("catalog.publish_cta")}
+                </button>
+              }>
+              {t("catalog.empty_description")}
+            </EmptyState>
+          )
+        )}
+        {!isLoading && resourcesStatus === "success" && filteredResources.length > 0 && (
+          <div className="rp-pass-grid">
+            {filteredResources.map((r) => (
+              <ResourcePass key={r.id} resource={r}
+                onPreview={() => setActiveModal({ kind: "preview", resource: r })}
+                onBuy={() => setActiveModal({ kind: "buy", resource: r })} />
+            ))}
+          </div>
+        )}
+      </section>
     </>
   );
 
   /* ─────────────────────────────────────────────────────────────────────── */
   return (
-    <div className="rp-shell">
-      {/* overlay for mobile */}
-      {sidebarOpen && (
-        <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.5)", zIndex: 35 }}
-          onClick={() => setSidebarOpen(false)} />
-      )}
+    <>
+      {renderBar()}
 
-      {renderSidebar()}
+      <main id="main-content" className="rp-page">
+        {wallet.error && (
+          <div style={{ marginTop: 16 }}><Notice tone="red" role="alert">{wallet.error}</Notice></div>
+        )}
 
-      <div className="rp-main">
-        {renderTopbar()}
+        {tab !== "catalog" && (
+          <div className="rp-page__head">
+            <div>
+              <h1>{t(`${tab}.title`)}</h1>
+              <p>{t(`${tab}.description`)}</p>
+            </div>
+            {tab === "dashboard" && (
+              <Segmented label={t("dashboard.view")} value={vaultView} onChange={setVaultView}
+                options={[
+                  { value: "resources", label: t("dashboard.resources") },
+                  { value: "analytics", label: t("dashboard.analytics") },
+                ]} />
+            )}
+          </div>
+        )}
 
-        <main id="main-content" className="rp-content">
-          {tab === "catalog"     && renderCatalog()}
-          {tab === "leaderboard" && <Leaderboard />}
-          {tab === "purchases"   && <PurchasesDashboard initialWallet={wallet.address ?? ""} />}
-          {tab === "agent"       && <AgentStatusPage />}
-          {tab === "dashboard"   && API_KEY && (
-            <CreatorDashboard apiKey={API_KEY}
-              onEditPrice={(r) => setActiveModal({ kind: "editPrice", resource: r as Resource })}
-              onTransferOwnership={(r) => setActiveModal({ kind: "transferOwnership", resource: r as Resource })}
-              onRegister={(r) => setActiveModal({ kind: "register", resource: r as Resource })} />
-          )}
-          {tab === "analytics" && API_KEY && <AnalyticsDashboard apiKey={API_KEY} />}
-        </main>
-      </div>
+        {tab === "catalog"     && renderCatalog()}
+        {tab === "leaderboard" && <Leaderboard />}
+        {tab === "purchases"   && <PurchasesDashboard initialWallet={wallet.address ?? ""} />}
+        {tab === "agent"       && <AgentStatusPage />}
+        {tab === "dashboard" && API_KEY && vaultView === "resources" && (
+          <CreatorDashboard apiKey={API_KEY}
+            onEditPrice={(r) => setActiveModal({ kind: "editPrice", resource: r as Resource })}
+            onTransferOwnership={(r) => setActiveModal({ kind: "transferOwnership", resource: r as Resource })}
+            onRegister={(r) => setActiveModal({ kind: "register", resource: r as Resource })} />
+        )}
+        {tab === "dashboard" && API_KEY && vaultView === "analytics" && <AnalyticsDashboard apiKey={API_KEY} />}
+      </main>
+
+      <nav className="rp-tabs rp-tabbar rp-glass" aria-label={t("nav.label")}>{renderTabs()}</nav>
 
       {/* ── Modals ──────────────────────────────────────────────────────── */}
       {activeModal?.kind === "preview" && (
@@ -404,7 +331,7 @@ export default function App() {
           onBuy={() => setActiveModal({ kind: "buy", resource: (activeModal as { resource: Resource }).resource })} />
       )}
       {activeModal?.kind === "buy" && (
-        <BuyModal resourceTitle={activeModal.resource.title} price={activeModal.resource.price}
+        <BuyModal resourceId={activeModal.resource.id} resourceTitle={activeModal.resource.title} price={activeModal.resource.price}
           recipient={activeModal.resource.walletAddress} accessUrl={activeModal.resource.accessUrl}
           walletAddress={wallet.status === "connected" ? wallet.address : null}
           onClose={() => setActiveModal(null)} onCopyUrl={handleCopyUrl} />
@@ -430,11 +357,11 @@ export default function App() {
       )}
       {showSignIn && (
         <CreatorSignInModal walletAddress={wallet.address ?? ""} onClose={() => setShowSignIn(false)}
-          onSignedIn={(key) => { publisher.signIn(key); setShowSignIn(false); setTab("dashboard"); }} />
+          onSignedIn={(key) => { publisher.signIn(key); setShowSignIn(false); openTab("dashboard"); }} />
       )}
       {toast && (
         <Toast message={toast.message} fallbackUrl={toast.fallbackUrl} onDismiss={() => setToast(null)} />
       )}
-    </div>
+    </>
   );
 }

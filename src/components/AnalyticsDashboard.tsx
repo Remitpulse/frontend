@@ -1,6 +1,7 @@
-import React from "react";
+import { useState } from "react";
 import { useAnalytics } from "../hooks/useAnalytics.js";
 import { RecentPayment, ResourceStat } from "../api/analytics.js";
+import { EmptyState, Icon, Notice, SealThumb, Spinner, Stat } from "./ui.js";
 
 interface Props {
   apiKey: string;
@@ -11,59 +12,51 @@ export function AnalyticsDashboard({ apiKey }: Props) {
 
   if (loading)
     return (
-      <p className="mt-8 text-center text-sm text-gray-500" aria-live="polite" aria-busy="true">
-        Loading analytics…
-      </p>
+      <div className="rp-working" aria-live="polite" aria-busy="true">
+        <Spinner />
+        <span className="sr-only">Loading analytics…</span>
+      </div>
     );
 
   if (error)
     return (
-      <p className="mt-8 text-center text-sm text-red-500" aria-live="assertive">
-        Error: {error}
-      </p>
+      <Notice tone="red" role="alert">
+        Analytics could not be loaded: {error}
+      </Notice>
     );
 
   if (!data) return null;
 
   const { summary, resources } = data;
 
-  // Empty state
   if (summary.totalResources === 0)
     return (
-      <div
-        className="mt-8 rounded-xl border border-dashed border-gray-200 p-10 text-center text-gray-500"
-        aria-live="polite"
-      >
-        <p className="text-lg font-medium">No resources yet</p>
-        <p className="mt-1 text-sm">
-          Publish your first resource to start earning USDC directly to your Stellar wallet.
-        </p>
-      </div>
+      <EmptyState title="No resources yet">
+        Publish your first resource to start earning USDC directly to your Stellar wallet.
+      </EmptyState>
     );
 
   return (
-    <div className="mt-8 space-y-6" aria-live="polite">
-      {/* Summary cards */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard
-          label="Total earned"
-          value={`${summary.totalEarned} ${summary.currency}`}
-          note="Paid directly to your Stellar wallet"
+    <div className="rp-flow" aria-live="polite">
+      <div className="rp-stats">
+        <Stat
+          label={`${summary.currency} earned`}
+          value={String(summary.totalEarned)}
+          note="Paid straight to your wallet"
         />
-        <StatCard
-          label="Total sales"
+        <Stat
+          label={summary.totalSales === 1 ? "Sale" : "Sales"}
           value={String(summary.totalSales)}
-          note={`across ${summary.totalResources} resource${summary.totalResources !== 1 ? "s" : ""}`}
+          note={`Across ${summary.totalResources} resource${summary.totalResources !== 1 ? "s" : ""}`}
         />
-        <StatCard
-          label="Listed resources"
-          value={`${summary.listedResources} / ${summary.totalResources}`}
-          note={`${summary.verification.verified} verified · ${summary.verification.pending} pending`}
+        <Stat
+          label="Listed"
+          value={`${summary.listedResources} of ${summary.totalResources}`}
+          note={`${summary.verification.verified} verified, ${summary.verification.pending} pending`}
         />
       </div>
 
-      {/* Per-resource breakdown */}
-      <div className="space-y-4">
+      <div className="rp-group">
         {resources.map((r) => (
           <ResourceRow key={r.id} resource={r} />
         ))}
@@ -72,71 +65,39 @@ export function AnalyticsDashboard({ apiKey }: Props) {
   );
 }
 
-function StatCard({ label, value, note }: { label: string; value: string; note: string }) {
-  return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-      <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-gray-900">{value}</p>
-      <p className="mt-1 text-xs text-gray-400">{note}</p>
-    </div>
-  );
-}
-
 function ResourceRow({ resource: r }: { resource: ResourceStat }) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white shadow-sm">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between px-5 py-4 text-left"
-      >
-        <div>
-          <p className="font-semibold text-gray-900">{r.title}</p>
-          <p className="mt-0.5 text-xs text-gray-500">
-            {r.price} USDC ·{" "}
-            <span
-              className={
-                r.verificationStatus === "verified"
-                  ? "text-green-600"
-                  : r.verificationStatus === "rejected"
-                    ? "text-red-500"
-                    : "text-yellow-600"
-              }
-            >
-              {r.verificationStatus}
-            </span>{" "}
-            · {r.listed ? "listed" : "unlisted"}
-          </p>
-        </div>
-        <div className="text-right">
-          <p className="text-sm font-semibold text-indigo-600">{r.totalEarned} USDC</p>
-          <p className="text-xs text-gray-400">
+    <>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="rp-row">
+        <SealThumb id={r.id} />
+        <span className="rp-row__main">
+          <span className="block">{r.title}</span>
+          <span className="block">
+            {r.price} USDC, {r.verificationStatus}, {r.listed ? "listed" : "unlisted"}
+          </span>
+        </span>
+        <span className="rp-row__end">
+          <strong className="block">{r.totalEarned} USDC</strong>
+          <span className="rp-secondary text-sm">
             {r.totalSales} sale{r.totalSales !== 1 ? "s" : ""}
-          </p>
-        </div>
+          </span>
+        </span>
+        <span style={{ rotate: open ? "180deg" : "0deg", transition: "rotate .3s var(--spring)" }}>
+          <Icon name="chevron" />
+        </span>
       </button>
 
       {open && (
-        <div className="border-t border-gray-100 px-5 pb-4">
-          <p className="mt-3 text-xs font-medium uppercase tracking-wide text-gray-500">
-            Resource URL
-          </p>
-          <a
-            href={r.accessUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-1 block truncate text-xs text-indigo-500 hover:underline"
-          >
+        <div className="px-5 pb-5 text-[15px]">
+          <a href={r.accessUrl} target="_blank" rel="noreferrer" className="rp-link block truncate">
             {r.accessUrl}
           </a>
-
           {r.recentPayments.length > 0 && (
             <>
-              <p className="mt-4 text-xs font-medium uppercase tracking-wide text-gray-500">
-                Recent payments
-              </p>
-              <ul className="mt-2 space-y-2">
+              <h3 className="mb-1 mt-4 font-semibold">Recent payments</h3>
+              <ul className="space-y-1.5">
                 {r.recentPayments.map((p, i) => (
                   <PaymentRow key={i} payment={p} />
                 ))}
@@ -145,19 +106,18 @@ function ResourceRow({ resource: r }: { resource: ResourceStat }) {
           )}
         </div>
       )}
-    </div>
+    </>
   );
 }
 
 function PaymentRow({ payment: p }: { payment: RecentPayment }) {
   return (
-    <li className="flex items-center justify-between text-xs text-gray-600">
-      <span className="font-mono">
-        {p.payerAddress.slice(0, 8)}…{p.payerAddress.slice(-4)}
+    <li className="flex items-baseline justify-between gap-3">
+      <span className="rp-mono">
+        {p.payerAddress.slice(0, 6)}…{p.payerAddress.slice(-4)}
       </span>
-      <span className="ml-2 font-medium text-gray-900">{p.amount} USDC</span>
-      <span className="ml-2 text-gray-400">{new Date(p.paidAt).toLocaleDateString()}</span>
+      <span className="rp-secondary ml-auto">{new Date(p.paidAt).toLocaleDateString()}</span>
+      <span className="font-medium">{p.amount} USDC</span>
     </li>
   );
 }
-

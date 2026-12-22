@@ -40,8 +40,8 @@ export default defineConfig(({ mode }) => {
           short_name: "Remitpulse",
           description:
             "Payment-protected vault for digital resources on Stellar using HTTP 402 and x402.",
-          theme_color: "#4f46e5",
-          background_color: "#ffffff",
+          theme_color: "#0071e3",
+          background_color: "#f2f2f7",
           display: "standalone",
           start_url: "/",
           icons: [

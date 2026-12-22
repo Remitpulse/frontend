@@ -1,8 +1,8 @@
-import React from "react";
 import { useAsync } from "../hooks/useAsync.js";
 import { fetchLeaderboard, type LeaderboardEntry } from "../api/resources.js";
 import { ExplorerLink } from "./ExplorerLink.js";
 import { ErrorBanner } from "./ErrorBanner.js";
+import { EmptyState, Spinner } from "./ui.js";
 
 function truncateWallet(address: string): string {
   if (address.length <= 12) return address;
@@ -19,8 +19,8 @@ export function Leaderboard() {
 
   if (status === "idle" || status === "loading") {
     return (
-      <div className="flex justify-center py-20" aria-live="polite" aria-busy="true">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-400 border-t-transparent" />
+      <div className="rp-working" aria-live="polite" aria-busy="true">
+        <Spinner />
         <span className="sr-only">Loading leaderboard...</span>
       </div>
     );
@@ -36,54 +36,41 @@ export function Leaderboard() {
 
   if (!entries || entries.length === 0) {
     return (
-      <div
-        className="py-20 text-center text-sm text-gray-400 dark:text-gray-500"
-        aria-live="polite"
-      >
-        No publishers yet. Be the first to publish a resource!
+      <div aria-live="polite">
+        <EmptyState title="No creators yet">
+          The first creator to publish a resource takes the top spot.
+        </EmptyState>
       </div>
     );
   }
 
   return (
-    <div className="overflow-x-auto" aria-live="polite">
-      <table className="w-full text-left text-sm">
+    <div className="rp-group" aria-live="polite">
+      <table className="rp-table">
         <thead>
-          <tr className="border-b border-gray-200 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:border-gray-700 dark:text-gray-400">
-            <th className="px-4 py-3">#</th>
-            <th className="px-4 py-3">Creator</th>
-            <th className="px-4 py-3">Wallet</th>
-            <th className="px-4 py-3 text-right">Resources</th>
-            <th className="px-4 py-3 text-right">Sales</th>
-            <th className="px-4 py-3 text-right">Earned (USDC)</th>
+          <tr>
+            <th>
+              <span className="sr-only">Rank</span>
+            </th>
+            <th>Creator</th>
+            <th className="rp-num rp-wide">Resources</th>
+            <th className="rp-num rp-wide">Sales</th>
+            <th className="rp-num">Earned (USDC)</th>
           </tr>
         </thead>
         <tbody>
           {entries.map((entry, idx) => (
-            <tr
-              key={entry.id}
-              className="border-b border-gray-100 transition-colors hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-800/50"
-            >
-              <td className="px-4 py-3 font-medium text-gray-500 dark:text-gray-400">{idx + 1}</td>
-              <td className="px-4 py-3 font-medium text-gray-900 dark:text-gray-100">
-                {entry.name}
-              </td>
-              <td className="px-4 py-3">
-                <ExplorerLink
-                  type="account"
-                  value={entry.walletAddress}
-                  className="text-xs text-gray-500 dark:text-gray-400"
-                >
+            <tr key={entry.id}>
+              <td className="rp-table__rank">{idx + 1}</td>
+              <td>
+                <div style={{ fontWeight: 600 }}>{entry.name}</div>
+                <ExplorerLink type="account" value={entry.walletAddress} className="rp-link rp-mono">
                   {truncateWallet(entry.walletAddress)}
                 </ExplorerLink>
               </td>
-              <td className="px-4 py-3 text-right text-gray-700 dark:text-gray-300">
-                {entry.totalResources}
-              </td>
-              <td className="px-4 py-3 text-right text-gray-700 dark:text-gray-300">
-                {entry.totalSales}
-              </td>
-              <td className="px-4 py-3 text-right font-semibold text-indigo-600 dark:text-indigo-400">
+              <td className="rp-num rp-wide">{entry.totalResources}</td>
+              <td className="rp-num rp-wide">{entry.totalSales}</td>
+              <td className="rp-num" style={{ fontWeight: 600 }}>
                 {entry.totalEarned}
               </td>
             </tr>
@@ -93,4 +80,3 @@ export function Leaderboard() {
     </div>
   );
 }
-

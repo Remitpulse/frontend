@@ -56,7 +56,7 @@ describe("ResourcePreviewModal", () => {
     });
 
     // Check metadata
-    expect(screen.getByRole("heading", { name: "Resource Preview" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Resource preview" })).toBeInTheDocument();
     expect(screen.getByText("Test Resource")).toBeInTheDocument();
     expect(screen.getByText("by Alice")).toBeInTheDocument();
     expect(screen.getByText("A very nice description")).toBeInTheDocument();

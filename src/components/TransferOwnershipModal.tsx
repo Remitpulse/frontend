@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Notice, Sheet, Spinner } from "./ui.js";
 import { useTransferOwnership } from "../hooks/useTransferOwnership.js";
 
 interface Props {
@@ -36,67 +37,52 @@ export function TransferOwnershipModal({ resourceId, apiKey, onClose, onConfirme
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-        <h2 className="mb-4 text-lg font-semibold text-gray-900">Transfer Ownership</h2>
+    <Sheet title="Transfer ownership" onClose={onClose} locked={busy}>
+      <form onSubmit={handleSubmit}>
+        <div className="rp-field">
+          <label htmlFor="new-creator">New owner address (Stellar public key)</label>
+          <input
+            id="new-creator"
+            type="text"
+            placeholder="G…"
+            value={newCreator}
+            onChange={(e) => setNewCreator(e.target.value)}
+            disabled={busy}
+            className="rp-input rp-mono"
+            required
+          />
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="new-creator" className="block text-sm font-medium text-gray-700">
-              New owner address (Stellar public key)
-            </label>
-            <input
-              id="new-creator"
-              type="text"
-              placeholder="G…"
-              value={newCreator}
-              onChange={(e) => setNewCreator(e.target.value)}
-              disabled={busy}
-              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-50"
-              required
-            />
+        {busy && (
+          <div role="status" className="rp-working">
+            <Spinner />
+            {STATUS_LABELS[status]}
           </div>
+        )}
 
-          {STATUS_LABELS[status] && (
-            <p className="text-sm text-indigo-600">{STATUS_LABELS[status]}</p>
-          )}
+        {networkWarning && <Notice tone="orange">{networkWarning}</Notice>}
+        {error && (
+          <Notice tone="red" role="alert">
+            {error}
+          </Notice>
+        )}
+        {status === "confirmed" && newOwner && (
+          <Notice tone="green" role="status">
+            Ownership transferred to {newOwner}.
+          </Notice>
+        )}
 
-          {networkWarning && (
-            <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
-              ⚠️ {networkWarning}
-            </p>
-          )}
-
-          {error && <p className="text-sm text-red-600">{error}</p>}
-
-          {status === "confirmed" && newOwner && (
-            <p className="break-all text-sm font-medium text-green-600">
-              Ownership transferred to {newOwner}.
-            </p>
-          )}
-
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={busy}
-              className="rounded-lg px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-50"
-            >
-              {status === "confirmed" ? "Close" : "Cancel"}
+        <div className="rp-sheet__buttons">
+          <button type="button" onClick={onClose} disabled={busy} className="rp-btn">
+            {status === "confirmed" ? "Done" : "Cancel"}
+          </button>
+          {status !== "confirmed" && (
+            <button type="submit" disabled={busy || !newCreator.trim()} className="rp-btn rp-btn--primary">
+              {busy ? "Working…" : "Transfer"}
             </button>
-            {status !== "confirmed" && (
-              <button
-                type="submit"
-                disabled={busy || !newCreator.trim()}
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {busy ? "Working…" : "Transfer"}
-              </button>
-            )}
-          </div>
-        </form>
-      </div>
-    </div>
+          )}
+        </div>
+      </form>
+    </Sheet>
   );
 }
-
