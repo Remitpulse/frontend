@@ -4,10 +4,6 @@ import userEvent from "@testing-library/user-event";
 import Landing from "./Landing.js";
 import { ramp, window4 } from "./engine.js";
 
-vi.mock("../api/resources.js", () => ({
-  fetchRegistryStatus: vi.fn().mockResolvedValue({ resourceCount: 2 }),
-}));
-
 beforeAll(() => {
   vi.stubGlobal(
     "IntersectionObserver",

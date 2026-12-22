@@ -119,10 +119,6 @@
     "trust_price_body": "Before every sale, the listed price is compared with the record on Stellar. If they differ, the sale is refused.",
     "trust_check_title": "Listings are checked first",
     "trust_check_body": "The agent reviews a listing's title, description and link. It does not open uploaded files, so look at the creator too.",
-    "trust_code_title": "The code is public",
-    "trust_code_body": "The website, the server and the contracts can all be read by anyone.",
-    "see_code": "Read the code",
-    "see_registry": "See the contract",
     "final_title": "Open your first one.",
     "testnet_note": "Remitpulse is running on the Stellar test network. Payments use test USDC, which is not real money."
   }

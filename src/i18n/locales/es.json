@@ -119,10 +119,6 @@
     "trust_price_body": "Antes de cada venta, el precio publicado se compara con el registro en Stellar. Si no coinciden, la venta se rechaza.",
     "trust_check_title": "Primero se revisa",
     "trust_check_body": "El agente revisa el título, la descripción y el enlace. No abre los archivos subidos, así que fíjate también en el creador.",
-    "trust_code_title": "El código es público",
-    "trust_code_body": "Cualquiera puede leer el sitio, el servidor y los contratos.",
-    "see_code": "Leer el código",
-    "see_registry": "Ver el contrato",
     "final_title": "Abre el primero.",
     "testnet_note": "Remitpulse funciona en la red de pruebas de Stellar. Los pagos usan USDC de prueba, que no es dinero real."
   }

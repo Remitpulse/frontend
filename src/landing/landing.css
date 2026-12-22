@@ -668,7 +668,7 @@
 /* ── Trust ───────────────────────────────────────────────────────────── */
 .lp-trust {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 40px;
   margin-top: 56px;
 }
@@ -688,19 +688,6 @@
 .lp-trust dd {
   margin-top: 10px;
   color: var(--text-2);
-}
-
-.lp-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin-top: 12px;
-}
-
-.lp-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
 }
 
 /* ── Final ───────────────────────────────────────────────────────────── */
