@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon, passStyle, Seal } from "../components/ui.js";
+import { ChristmasOrnaments } from "./ChristmasOrnaments.js";
 import {
   clamp,
   drawCoins,
@@ -270,6 +271,7 @@ export function Film({ onStart }: { onStart: () => void }) {
         </div>
 
         <div ref={keep("hero")} className="lp-hero">
+          <ChristmasOrnaments />
           <h1>{t("hero.title")}</h1>
           <p>{t("hero.body")}</p>
           <button type="button" className="rp-btn lp-btn-white rp-btn--lg" onClick={onStart}>

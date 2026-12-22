@@ -4,6 +4,7 @@ import { Icon, passStyle, Seal } from "../components/ui.js";
 import { IS_TESTNET } from "../lib/stellarExplorer.js";
 import { prefersStill } from "./engine.js";
 import { Film } from "./Film.js";
+import { ChristmasOrnaments } from "./ChristmasOrnaments.js";
 import { SealFinale } from "./SealFinale.js";
 import "./landing.css";
 
@@ -25,7 +26,10 @@ export default function Landing() {
     <div className="lp">
       <header className="lp-bar">
         <span className="rp-brand">
-          <img src="/icon.svg" alt="" />
+          <span className="lp-brand-icon">
+            <img src="/icon.svg" alt="" />
+            <span className="lp-santa-hat" aria-hidden="true" />
+          </span>
           Remitpulse
         </span>
         {IS_TESTNET && <span className="lp-testnet">Testnet</span>}
@@ -91,6 +95,7 @@ function StillOpening() {
   const { t } = useTranslation();
   return (
     <section className="lp-still">
+      <ChristmasOrnaments />
       <h1>{t("hero.title")}</h1>
       <p>{t("hero.body")}</p>
       <button type="button" className="rp-btn lp-btn-white rp-btn--lg" onClick={() => openApp()}>

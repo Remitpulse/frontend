@@ -57,6 +57,53 @@
   flex-shrink: 0;
 }
 
+.lp-brand-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.lp-santa-hat {
+  position: absolute;
+  top: -7px;
+  left: -3px;
+  width: 24px;
+  height: 15px;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+.lp-santa-hat::before {
+  position: absolute;
+  inset: 0 1px 3px;
+  border-radius: 85% 48% 8% 8%;
+  background: linear-gradient(145deg, #ff5363, #ad1537);
+  content: "";
+}
+
+.lp-santa-hat::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 99px;
+  background: #fff6ee;
+  box-shadow: 1px 1px 2px #580b1e;
+  content: "";
+}
+
+.lp-brand-icon::after {
+  position: absolute;
+  top: -9px;
+  left: 13px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff6ee;
+  content: "";
+  pointer-events: none;
+}
+
 .lp-lang span + span {
   display: none;
 }
@@ -234,6 +281,79 @@
   text-align: center;
 }
 
+.lp-christmas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0% 0%, #73212b45, transparent 36%),
+    radial-gradient(ellipse at 100% 0%, #1a513d48, transparent 38%);
+  pointer-events: none;
+}
+
+.lp-christmas span {
+  position: absolute;
+  top: var(--drop);
+  left: var(--left);
+  width: var(--size);
+  aspect-ratio: 1;
+  border: 1px solid #ffffff3d;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 24%, #ffffff94, transparent 40%), var(--ornament);
+  box-shadow: inset -4px -6px 12px #0006, 0 0 18px color-mix(in srgb, var(--ornament) 70%, transparent);
+}
+
+.lp-christmas span::before,
+.lp-christmas span::after {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  border-radius: 2px;
+  background: #ecce90;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.lp-christmas span::before {
+  width: 1px;
+  height: calc(var(--drop) + 1px);
+  opacity: 0.45;
+}
+
+.lp-christmas span::after {
+  width: 28%;
+  height: 4px;
+}
+
+.lp-christmas span:nth-child(1) {
+  --left: 8%;
+  --drop: clamp(114px, 19vh, 190px);
+  --size: clamp(15px, 3.7vw, 48px);
+  --ornament: #db304d;
+}
+
+.lp-christmas span:nth-child(2) {
+  --left: 18%;
+  --drop: clamp(82px, 12vh, 124px);
+  --size: clamp(10px, 2.1vw, 27px);
+  --ornament: #ba843f;
+}
+
+.lp-christmas span:nth-child(3) {
+  --left: 79%;
+  --drop: clamp(100px, 14vh, 150px);
+  --size: clamp(11px, 2.5vw, 34px);
+  --ornament: #d19247;
+}
+
+.lp-christmas span:nth-child(4) {
+  --left: 90%;
+  --drop: clamp(120px, 22vh, 215px);
+  --size: clamp(14px, 3.2vw, 42px);
+  --ornament: #228762;
+}
+
 .lp-hero h1 {
   max-width: 8em;
   font-size: clamp(50px, 7.4vw, 104px);
@@ -349,6 +469,8 @@
 
 /* ── Still opening ───────────────────────────────────────────────────── */
 .lp-still {
+  position: relative;
+  isolation: isolate;
   padding: 150px 24px 90px;
   text-align: center;
   color: #ffffff;
