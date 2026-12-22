@@ -120,6 +120,7 @@
     "trust_check_title": "Primero se revisa",
     "trust_check_body": "El agente revisa el título, la descripción y el enlace. No abre los archivos subidos, así que fíjate también en el creador.",
     "final_title": "Abre el primero.",
+    "stellar_trademark_notice": "Stellar es una marca de Stellar Development Foundation. Todos los derechos reservados. Remitpulse es software independiente y no está afiliado, patrocinado ni respaldado por Stellar Development Foundation.",
     "testnet_note": "Remitpulse funciona en la red de pruebas de Stellar. Los pagos usan USDC de prueba, que no es dinero real."
   }
 }
