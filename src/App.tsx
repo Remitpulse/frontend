@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EditPriceModal }         from "./components/EditPriceModal.js";
 import { TransferOwnershipModal } from "./components/TransferOwnershipModal.js";
@@ -15,7 +15,6 @@ import { PublishModal }           from "./components/PublishModal.js";
 import { PurchasesDashboard }     from "./components/PurchasesDashboard.js";
 import { BuyModal }               from "./components/BuyModal.js";
 import { CatalogStaleBanner }     from "./components/CatalogStaleBanner.js";
-import { Hero }                   from "./components/Hero.js";
 import { ResourcePass }           from "./components/ResourcePass.js";
 import { AccountMenu }            from "./components/AccountMenu.js";
 import { EmptyState, Icon, Notice, Segmented } from "./components/ui.js";
@@ -84,12 +83,12 @@ export default function App() {
   const [tab, setTab]                   = useState<Tab>("catalog");
   const [showPublish, setShowPublish]   = useState(false);
   const [vaultView, setVaultView]       = useState<"resources" | "analytics">("resources");
-  const catalogRef                      = useRef<HTMLElement>(null);
   const { theme, toggleTheme }          = useTheme();
   const wallet                          = useWalletConnection();
   const publisher                       = usePublisherKey();
   const API_KEY                         = publisher.apiKey;
-  const [showSignIn, setShowSignIn]     = useState(false);
+  const [showSignIn, setShowSignIn]     = useState(
+    () => !publisher.apiKey && new URLSearchParams(window.location.search).has("creator"));
   const { t, i18n }                     = useTranslation();
 
   const hasFilters = Boolean(filters.search || filters.resourceType !== "all" ||
@@ -162,7 +161,7 @@ export default function App() {
   /* ── Bars ────────────────────────────────────────────────────────────── */
   const renderBar = () => (
     <header className="rp-bar rp-glass">
-      <span className="rp-brand"><img src="/icon.svg" alt="" />Remitpulse</span>
+      <a className="rp-brand" href="/"><img src="/icon.svg" alt="" />Remitpulse</a>
       <nav className="rp-tabs" aria-label={t("nav.label")}>{renderTabs()}</nav>
       <div className="rp-bar__end">
         {wallet.status === "connected" ? (
@@ -191,13 +190,10 @@ export default function App() {
   /* ── Catalog ─────────────────────────────────────────────────────────── */
   const renderCatalog = () => (
     <>
-      <Hero onPublish={startPublishing}
-        onBrowse={() => catalogRef.current?.scrollIntoView?.({ behavior: "smooth" })} />
-
-      <section ref={catalogRef} className="rp-catalog" aria-labelledby="catalog-title">
+      <section aria-labelledby="catalog-title">
         <div className="rp-page__head">
           <div>
-            <h2 id="catalog-title" className="rp-section-title">{t("catalog.title")}</h2>
+            <h1 id="catalog-title">{t("catalog.title")}</h1>
             {registryCount !== null && <p>{t("catalog.onchain", { count: registryCount })}</p>}
             {registryStatus === "error" && (
               <button type="button" className="rp-link" onClick={retryRegistry}>

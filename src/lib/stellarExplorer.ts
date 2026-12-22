@@ -21,6 +21,8 @@ function resolveExplorerNetwork(): StellarNetwork {
 // Defaults to testnet; set VITE_STELLAR_NETWORK=testnet|mainnet|public for explorer links.
 const NETWORK: StellarNetwork = resolveExplorerNetwork();
 
+export const IS_TESTNET = NETWORK === "testnet";
+
 const EXPLORER_BASE = `https://stellar.expert/explorer/${NETWORK}`;
 
 /** Stellar Explorer URL for a transaction hash. */

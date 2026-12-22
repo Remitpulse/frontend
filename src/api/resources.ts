@@ -213,7 +213,10 @@ export async function prepareSetPrice(
   return res.json();
 }
 
-export async function fetchRegistryStatus(): Promise<{ resourceCount: number }> {
+export async function fetchRegistryStatus(): Promise<{
+  resourceCount: number;
+  contractId?: string;
+}> {
   try {
     const res = await fetch(`${API_BASE}/registry/status`);
     if (!res.ok) return { resourceCount: 0 };
