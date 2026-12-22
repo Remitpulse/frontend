@@ -58,8 +58,8 @@ export function PublishModal({ apiKey, onClose, onPublished }: Props) {
           Published!
         </div>
         <p className="rp-secondary text-center">
-          Open My Vault and choose Verify to list it in the catalog. Verification costs a small USDC
-          fee.
+          Open My Vault and choose Verify, then Register. It appears in the catalog once both are
+          done. Verification costs a small USDC fee.
         </p>
         <button type="button" onClick={onClose} className="rp-btn rp-btn--primary rp-btn--block">
           Done

@@ -42,19 +42,22 @@ export function ResourcePass({
             {r.verificationStatus === "verified" && <Icon name="check" size={15} />}
             {t(`status.${r.verificationStatus}`, r.verificationStatus)}
           </li>
-          <li data-on={r.onchainStatus === "registered"}>
-            {r.onchainStatus === "registered" && r.onchainTxHash ? (
-              <ExplorerLink type="tx" value={r.onchainTxHash} className="rp-pass__link">
-                <Icon name="check" size={15} />
-                {t("status.registered")}
-              </ExplorerLink>
-            ) : (
-              <>
-                {r.onchainStatus === "registered" && <Icon name="check" size={15} />}
-                {r.onchainStatus === "registered" ? t("status.registered") : t("status.offchain")}
-              </>
-            )}
-          </li>
+          {/* Say nothing when the server did not report a status. */}
+          {r.onchainStatus && (
+            <li data-on={r.onchainStatus === "registered"}>
+              {r.onchainStatus === "registered" && r.onchainTxHash ? (
+                <ExplorerLink type="tx" value={r.onchainTxHash} className="rp-pass__link">
+                  <Icon name="check" size={15} />
+                  {t("status.registered")}
+                </ExplorerLink>
+              ) : (
+                <>
+                  {r.onchainStatus === "registered" && <Icon name="check" size={15} />}
+                  {r.onchainStatus === "registered" ? t("status.registered") : t("status.offchain")}
+                </>
+              )}
+            </li>
+          )}
         </ul>
         <div className="rp-pass__actions">
           <button type="button" className="rp-pass__btn" onClick={onPreview}>

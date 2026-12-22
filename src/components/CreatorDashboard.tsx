@@ -71,11 +71,11 @@ export function CreatorDashboard({ apiKey, onEditPrice, onTransferOwnership, onR
   const isLoading = status === "idle" || status === "loading";
 
   const summary = useMemo(() => {
-    const listed = resources.filter((r) => r.listed).length;
+    const onSale = resources.filter((r) => r.listed && r.onchainStatus === "registered").length;
     const verified = resources.filter((r) => r.verificationStatus === "verified").length;
     const registered = resources.filter((r) => r.onchainStatus === "registered").length;
     const pendingRegistration = resources.filter(needsRegistration).length;
-    return { total: resources.length, listed, verified, registered, pendingRegistration };
+    return { total: resources.length, onSale, verified, registered, pendingRegistration };
   }, [resources]);
 
   if (isLoading) return <ResourceGridSkeleton count={6} />;
@@ -94,7 +94,7 @@ export function CreatorDashboard({ apiKey, onEditPrice, onTransferOwnership, onR
     <div className="rp-flow">
       <div className="rp-stats">
         <Stat label={summary.total === 1 ? "Resource" : "Resources"} value={String(summary.total)} />
-        <Stat label="In the catalog" value={String(summary.listed)} />
+        <Stat label="On sale" value={String(summary.onSale)} />
         <Stat label="Passed verification" value={String(summary.verified)} />
         <Stat label="On the registry" value={String(summary.registered)} />
       </div>
@@ -102,7 +102,8 @@ export function CreatorDashboard({ apiKey, onEditPrice, onTransferOwnership, onR
       {summary.pendingRegistration > 0 && (
         <Notice tone="orange">
           {summary.pendingRegistration} resource{summary.pendingRegistration !== 1 ? "s" : ""}{" "}
-          verified but not yet registered on-chain.
+          verified but not yet registered on-chain. Register to put{" "}
+          {summary.pendingRegistration !== 1 ? "them" : "it"} on sale.
         </Notice>
       )}
 

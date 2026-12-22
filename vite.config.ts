@@ -6,6 +6,7 @@ import { visualizer } from "rollup-plugin-visualizer";
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const apiBase = env.VITE_API_URL ?? "";
+  const siteUrl = (env.VITE_SITE_URL || "https://remitpulse-testnet.vercel.app").replace(/\/+$/, "");
 
   let catalogUrlPattern: RegExp;
   try {
@@ -27,6 +28,10 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       react(),
+      {
+        name: "site-url",
+        transformIndexHtml: (html: string) => html.replaceAll("%SITE_URL%", siteUrl),
+      },
       visualizer({
         filename: "stats.html",
         brotliSize: true,
