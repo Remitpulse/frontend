@@ -1,47 +1,92 @@
 {
-  "app": {
-    "title": "Remitpulse",
-    "tab_catalog": "Catalog",
-    "tab_purchases": "Purchases",
-    "tab_leaderboard": "Leaderboard",
-    "tab_agent": "Agent",
-    "tab_dashboard": "Dashboard",
-    "tab_analytics": "My Analytics",
+  "nav": {
+    "label": "Main navigation",
+    "catalog": "Catalog",
+    "leaderboard": "Leaderboard",
+    "purchases": "Purchases",
+    "agent": "Agent",
+    "dashboard": "My Vault"
+  },
+  "hero": {
+    "title": "One payment opens it.",
+    "body": "Buy files and links from independent creators with USDC. The money goes straight to their Stellar wallet.",
+    "browse": "Browse the catalog",
+    "publish": "Sell your own",
+    "steps_label": "How buying works",
+    "step": "Step {{number}}",
+    "choose_title": "Choose a resource",
+    "choose_body": "See the price, the creator and its checks before you pay.",
+    "pay_title": "Pay in USDC",
+    "pay_body": "Approve it once in your Freighter wallet.",
+    "open_title": "Open it",
+    "open_body": "Your link or file unlocks as soon as the payment settles."
+  },
+  "account": {
+    "menu": "More options",
+    "connect": "Connect Wallet",
+    "disconnect": "Disconnect wallet",
+    "become_creator": "Become a creator",
     "publish": "Publish",
-    "theme_light": "Light",
-    "theme_dark": "Dark",
-    "registry_unavailable": "Registry status unavailable",
-    "registry_count": "Registry: {{count}} resource(s) registered on-chain"
+    "publish_long": "Publish a resource",
+    "sign_out": "Sign out of creator",
+    "light": "Use light mode",
+    "dark": "Use dark mode"
   },
   "catalog": {
-    "empty_title": "The catalog is empty",
-    "empty_description": "No resources have been published yet. Be the first to share yours with the world.",
-    "publish_cta": "Publish a resource",
-    "no_matches": "No resources match your filters.",
+    "title": "Catalog",
+    "onchain_one": "{{count}} resource registered on Stellar",
+    "onchain_other": "{{count}} resources registered on Stellar",
+    "registry_retry": "Registry unavailable. Try again",
+    "search": "Search resources",
+    "type": "Resource type",
+    "all": "All",
+    "files": "Files",
+    "links": "Links",
+    "file": "File",
+    "link": "Link",
+    "status": "Verification status",
+    "any_status": "Any status",
+    "min": "Min $",
+    "max": "Max $",
+    "min_label": "Minimum price in USDC",
+    "max_label": "Maximum price in USDC",
+    "clear": "Clear",
     "clear_filters": "Clear filters",
+    "failed": "The catalog could not be loaded.",
+    "no_matches": "No resources match your filters.",
+    "empty_title": "The catalog is empty",
+    "empty_description": "No resources have been published yet. Yours can be the first.",
+    "publish_cta": "Publish a resource",
     "preview": "Preview",
-    "buy": "Buy",
-    "copy_url": "Copy URL",
-    "owner": "Owner",
-    "copied_toast": "Resource URL copied to clipboard",
-    "clipboard_fallback": "Clipboard unavailable — copy the URL below:"
+    "buy": "Buy"
+  },
+  "status": {
+    "verified": "Verified",
+    "pending": "Pending",
+    "rejected": "Rejected",
+    "registered": "On-chain",
+    "offchain": "Not on-chain"
   },
   "leaderboard": {
-    "title": "Creator Leaderboard",
-    "description": "Top creators ranked by total USDC earned"
+    "title": "Leaderboard",
+    "description": "Creators ranked by the USDC they have earned."
+  },
+  "purchases": {
+    "title": "Purchases",
+    "description": "Every payment from a wallet, with its receipt."
   },
   "agent": {
-    "title": "Verification Agent",
-    "description": "Live stats and activity for the Remitpulse originality-verification agent"
+    "title": "Verification agent",
+    "description": "It checks each resource for originality before it can be listed."
   },
-  "error_boundary": {
-    "title": "Something went wrong",
-    "description": "An unexpected error occurred. Try reloading the page, or click the button below to retry.",
-    "reload": "Reload"
+  "dashboard": {
+    "title": "My Vault",
+    "description": "Verify, register and price what you publish.",
+    "view": "My Vault view",
+    "resources": "Resources",
+    "analytics": "Analytics"
   },
   "language": {
-    "switch_to": "Español",
-    "label": "Language"
+    "switch_to": "Español"
   }
 }
-

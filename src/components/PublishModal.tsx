@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { publishLinkResource, publishFileResource } from "../api/resources.js";
+import { Icon, Notice, Segmented, Sheet } from "./ui.js";
 
 interface Props {
   apiKey: string;
@@ -51,210 +52,109 @@ export function PublishModal({ apiKey, onClose, onPublished }: Props) {
 
   if (step === "success") {
     return (
-      <Overlay onClose={onClose}>
-        <div className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100 dark:bg-green-900">
-            <svg
-              className="h-6 w-6 text-green-600 dark:text-green-400"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              strokeWidth={2}
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-            </svg>
-          </div>
-          <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Published!</h3>
-          <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-            Open My Vault and choose Verify to list it in the catalog. Verification costs a small USDC
-            fee.
-          </p>
-          <button
-            onClick={onClose}
-            className="mt-6 rounded-lg bg-indigo-600 px-6 py-2 text-sm font-medium text-white hover:bg-indigo-700"
-          >
-            Done
-          </button>
+      <Sheet title="Publish a resource" onClose={onClose}>
+        <div className="rp-done">
+          <Icon name="check" />
+          Published!
         </div>
-      </Overlay>
+        <p className="rp-secondary text-center">
+          Open My Vault and choose Verify to list it in the catalog. Verification costs a small USDC
+          fee.
+        </p>
+        <button type="button" onClick={onClose} className="rp-btn rp-btn--primary rp-btn--block">
+          Done
+        </button>
+      </Sheet>
     );
   }
 
+  const submitting = step === "submitting";
+
   return (
-    <Overlay onClose={onClose}>
-      <h2 className="mb-4 text-lg font-semibold text-gray-900 dark:text-gray-100">
-        Publish a Resource
-      </h2>
+    <Sheet title="Publish a resource" onClose={onClose} locked={submitting}>
+      <form onSubmit={handleSubmit}>
+        <Segmented
+          label="What are you publishing?"
+          value={publishType}
+          onChange={setPublishType}
+          options={[
+            { value: "link", label: "Link" },
+            { value: "file", label: "File upload" },
+          ]}
+        />
 
-      {/* Type toggle */}
-      <div className="mb-4 flex gap-2">
-        <TypeButton active={publishType === "link"} onClick={() => setPublishType("link")}>
-          Link
-        </TypeButton>
-        <TypeButton active={publishType === "file"} onClick={() => setPublishType("file")}>
-          File Upload
-        </TypeButton>
-      </div>
-
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <Field label="Title" required>
+        <label className="rp-field">
+          <span>Title</span>
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
-            placeholder="My Dataset"
+            className="rp-input"
+            placeholder="My dataset"
           />
-        </Field>
+        </label>
 
-        <Field label="Description">
+        <label className="rp-field">
+          <span>Description (optional)</span>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={2}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
-            placeholder="Optional description"
+            className="rp-input"
+            placeholder="What buyers get"
           />
-        </Field>
+        </label>
 
-        <Field label="Price (USDC)" required>
+        <label className="rp-field">
+          <span>Price (USDC)</span>
           <input
             type="text"
+            inputMode="decimal"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             required
             pattern="^\d+(\.\d+)?$"
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
+            title="A number such as 0.50"
+            className="rp-input"
             placeholder="0.50"
           />
-        </Field>
+        </label>
 
         {publishType === "link" ? (
-          <Field label="External URL" required>
+          <label className="rp-field">
+            <span>External URL</span>
             <input
               type="url"
               value={externalUrl}
               onChange={(e) => setExternalUrl(e.target.value)}
               required
-              className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
+              className="rp-input"
               placeholder="https://example.com/data.csv"
             />
-          </Field>
+          </label>
         ) : (
-          <Field label="File" required>
+          <label className="rp-field">
+            <span>File</span>
             <input
               type="file"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
               required
-              className="w-full text-sm text-gray-500 file:mr-4 file:rounded-lg file:border-0 file:bg-indigo-50 file:px-4 file:py-2 file:text-sm file:font-medium file:text-indigo-700 hover:file:bg-indigo-100 dark:text-gray-400 dark:file:bg-indigo-900/50 dark:file:text-indigo-300"
+              className="rp-input"
             />
-          </Field>
+          </label>
         )}
 
         {step === "error" && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-400">
-            {errorMsg}{" "}
-            <button
-              type="button"
-              onClick={() => setStep("form")}
-              className="font-medium underline hover:no-underline"
-            >
-              Try again
-            </button>
-          </div>
+          <Notice tone="red" role="alert">
+            {errorMsg}
+          </Notice>
         )}
 
-        <div className="flex justify-end gap-2 pt-2">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-700"
-          >
-            Cancel
-          </button>
-          <button
-            type="submit"
-            disabled={step === "submitting"}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
-          >
-            {step === "submitting" ? "Publishing..." : "Publish"}
-          </button>
-        </div>
-      </form>
-    </Overlay>
-  );
-}
-
-function Overlay({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div
-        className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl dark:bg-gray-800"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onClose}
-          className="absolute right-4 top-4 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
-          aria-label="Close"
-        >
-          <svg
-            className="h-5 w-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth={2}
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
+        <button type="submit" disabled={submitting} className="rp-btn rp-btn--primary rp-btn--block">
+          {submitting ? "Publishing…" : "Publish"}
         </button>
-        {children}
-      </div>
-    </div>
+      </form>
+    </Sheet>
   );
 }
-
-function TypeButton({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`rounded-lg px-4 py-1.5 text-sm font-medium transition-colors ${
-        active
-          ? "bg-indigo-600 text-white"
-          : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
-      }`}
-    >
-      {children}
-    </button>
-  );
-}
-
-function Field({
-  label,
-  required,
-  children,
-}: {
-  label: string;
-  required?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className="block">
-      <span className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">
-        {label}
-        {required && <span className="text-red-500"> *</span>}
-      </span>
-      {children}
-    </label>
-  );
-}
-

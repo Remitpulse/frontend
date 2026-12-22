@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Notice, Sheet, Spinner } from "./ui.js";
 import { useEditPrice } from "../hooks/useEditPrice.js";
 
 interface Props {
@@ -34,68 +35,53 @@ export function EditPriceModal({ resourceId, currentPrice, apiKey, onClose, onCo
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
-        <h2 className="mb-4 text-lg font-semibold text-gray-900">Edit Price</h2>
+    <Sheet title="Edit price" onClose={onClose} locked={busy}>
+      <form onSubmit={handleSubmit}>
+        <div className="rp-field">
+          <label htmlFor="price">New price (USDC)</label>
+          <input
+            id="price"
+            type="number"
+            min="0.01"
+            step="0.01"
+            value={price}
+            onChange={(e) => setPrice(e.target.value)}
+            disabled={busy}
+            className="rp-input"
+            required
+          />
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label htmlFor="price" className="block text-sm font-medium text-gray-700">
-              New price (USDC)
-            </label>
-            <input
-              id="price"
-              type="number"
-              min="0.01"
-              step="0.01"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-              disabled={busy}
-              className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-50"
-              required
-            />
+        {busy && (
+          <div role="status" className="rp-working">
+            <Spinner />
+            {STATUS_LABELS[status]}
           </div>
+        )}
 
-          {STATUS_LABELS[status] && (
-            <p className="text-sm text-indigo-600">{STATUS_LABELS[status]}</p>
-          )}
+        {networkWarning && <Notice tone="orange">{networkWarning}</Notice>}
+        {error && (
+          <Notice tone="red" role="alert">
+            {error}
+          </Notice>
+        )}
+        {status === "confirmed" && (
+          <Notice tone="green" role="status">
+            Price updated to {newPrice} USDC on-chain and in the database.
+          </Notice>
+        )}
 
-          {networkWarning && (
-            <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
-              ⚠️ {networkWarning}
-            </p>
-          )}
-
-          {error && <p className="text-sm text-red-600">{error}</p>}
-
-          {status === "confirmed" && (
-            <p className="text-sm font-medium text-green-600">
-              Price updated to {newPrice} USDC on-chain and in the database.
-            </p>
-          )}
-
-          <div className="flex justify-end gap-2 pt-2">
-            <button
-              type="button"
-              onClick={onClose}
-              disabled={busy}
-              className="rounded-lg px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 disabled:opacity-50"
-            >
-              {status === "confirmed" ? "Close" : "Cancel"}
+        <div className="rp-sheet__buttons">
+          <button type="button" onClick={onClose} disabled={busy} className="rp-btn">
+            {status === "confirmed" ? "Done" : "Cancel"}
+          </button>
+          {status !== "confirmed" && (
+            <button type="submit" disabled={busy} className="rp-btn rp-btn--primary">
+              {busy ? "Working…" : "Update price"}
             </button>
-            {status !== "confirmed" && (
-              <button
-                type="submit"
-                disabled={busy}
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {busy ? "Working…" : "Update Price"}
-              </button>
-            )}
-          </div>
-        </form>
-      </div>
-    </div>
+          )}
+        </div>
+      </form>
+    </Sheet>
   );
 }
-

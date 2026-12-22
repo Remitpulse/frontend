@@ -10,7 +10,8 @@ vi.mock("../hooks/useBuyResource.js", () => ({
 }));
 
 const defaultProps = {
-  resourceTitle: "Premium Dataset",
+  resourceId: "res-1",
+    resourceTitle: "Premium Dataset",
   price: "1.50",
   recipient: "GBUYER1234567890",
   accessUrl: "https://api.example.com/resources/abc",

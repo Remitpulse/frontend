@@ -73,11 +73,11 @@ describe("PublishModal", () => {
     expect(onPublished).not.toHaveBeenCalled();
   });
 
-  it("closes when cancel is clicked", async () => {
+  it("closes from the close button", async () => {
     const user = userEvent.setup();
     render(<PublishModal apiKey={apiKey} onClose={onClose} onPublished={onPublished} />);
 
-    await user.click(screen.getByRole("button", { name: /cancel/i }));
+    await user.click(screen.getByRole("button", { name: "Close" }));
     expect(onClose).toHaveBeenCalled();
   });
 
