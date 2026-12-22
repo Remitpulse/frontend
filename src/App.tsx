@@ -36,7 +36,7 @@ export interface Resource {
   publisherName?: string;
   walletAddress: string;
   verificationStatus: string;
-  onchainStatus: string;
+  onchainStatus?: string;
   onchainTxHash?: string;
   listed: boolean;
   accessUrl: string;
