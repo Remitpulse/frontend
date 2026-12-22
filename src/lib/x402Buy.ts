@@ -10,7 +10,6 @@
  */
 import { decodePaymentResponseHeader, wrapFetchWithPayment, x402Client } from "@x402/fetch";
 import type { Network } from "@x402/fetch";
-import { ExactStellarScheme } from "@x402/stellar/exact/client";
 import type { ClientStellarSigner } from "@x402/stellar";
 // Inlined from @remitpulse/registry-client
 type ExplorerNetwork = "testnet" | "public";
@@ -19,6 +18,7 @@ const networks: Record<string, NetworkPreset> = {
   testnet: { explorerNetwork: "testnet", x402Network: "stellar:testnet", networkPassphrase: "Test SDF Network ; September 2015", sorobanRpcUrl: "https://soroban-testnet.stellar.org", horizonUrl: "https://horizon-testnet.stellar.org", usdcSacContractId: "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA" },
   mainnet: { explorerNetwork: "public", x402Network: "stellar:pubnet", networkPassphrase: "Public Global Stellar Network ; September 2015", sorobanRpcUrl: "https://soroban.stellar.org", horizonUrl: "https://horizon.stellar.org", usdcSacContractId: "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75" },
 };
+import { createPaymentScheme } from "./paymentScheme.js";
 import { explorerTxUrl } from "./stellarExplorer.js";
 
 /** Resolve the deployment network the web app targets (defaults to testnet). */
@@ -153,7 +153,7 @@ export async function purchaseResource(
   const signer = createFreighterSigner(address, preset.networkPassphrase);
   const client = new x402Client().register(
     preset.x402Network as Network,
-    new ExactStellarScheme(signer),
+    createPaymentScheme(signer, preset.x402Network),
   );
   const paidFetch = wrapFetchWithPayment(fetch, client);
 

@@ -4,7 +4,7 @@
  */
 import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
 import type { Network } from "@x402/fetch";
-import { ExactStellarScheme } from "@x402/stellar/exact/client";
+import { createPaymentScheme } from "./paymentScheme.js";
 import { createFreighterSigner } from "./x402Buy.js";
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
@@ -23,9 +23,10 @@ export async function verifyResource(
   const passphrase = MAINNET
     ? "Public Global Stellar Network ; September 2015"
     : "Test SDF Network ; September 2015";
+  const network = MAINNET ? "stellar:pubnet" : "stellar:testnet";
   const client = new x402Client().register(
-    (MAINNET ? "stellar:pubnet" : "stellar:testnet") as Network,
-    new ExactStellarScheme(createFreighterSigner(address, passphrase)),
+    network as Network,
+    createPaymentScheme(createFreighterSigner(address, passphrase), network),
   );
 
   const content = [

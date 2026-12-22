@@ -96,6 +96,7 @@ docker run -p 8080:80 remitpulse-frontend
 |---|---|---|
 | `VITE_API_URL` | ✅ | Backend API base URL |
 | `VITE_STELLAR_NETWORK` | ✅ | `testnet` or `mainnet` |
+| `VITE_SOROBAN_RPC_URL` | Mainnet only | Stellar RPC provider used when paying. Visible to visitors, so restrict it to your domain |
 | `VITE_SENTRY_DSN` | ❌ | Sentry DSN for error tracking |
 
 ## Workflow

@@ -40,7 +40,10 @@ function response(
 }
 
 describe("purchaseResource (#219)", () => {
-  beforeEach(() => paidFetch.mockReset());
+  // Braces matter: a returned function would be run again as clean-up.
+  beforeEach(() => {
+    paidFetch.mockReset();
+  });
 
   it("returns link url, receipt, and settlement tx hash on success", async () => {
     const receipt = { paymentId: "p1", amount: "0.50", currency: "USDC" };
