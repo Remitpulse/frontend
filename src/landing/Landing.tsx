@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { BrandIcon } from "../components/BrandIcon.js";
 import { Icon, passStyle, Seal } from "../components/ui.js";
 import { IS_TESTNET } from "../lib/stellarExplorer.js";
 import { prefersStill } from "./engine.js";
@@ -26,10 +27,7 @@ export default function Landing() {
     <div className="lp">
       <header className="lp-bar">
         <span className="rp-brand">
-          <span className="lp-brand-icon">
-            <img src="/icon.svg" alt="" />
-            <span className="lp-santa-hat" aria-hidden="true" />
-          </span>
+          <BrandIcon />
           Remitpulse
         </span>
         {IS_TESTNET && <span className="lp-testnet">Testnet</span>}
