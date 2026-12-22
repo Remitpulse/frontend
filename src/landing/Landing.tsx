@@ -7,8 +7,6 @@ import { Film } from "./Film.js";
 import { SealFinale } from "./SealFinale.js";
 import "./landing.css";
 
-const GITHUB = "https://github.com/Remitpulse";
-
 function openApp(creator = false) {
   window.location.assign(creator ? "/app?creator" : "/app");
 }
@@ -79,9 +77,10 @@ export default function Landing() {
 
       <footer className="lp-footer">
         <span>© 2025 Remitpulse</span>
-        <a href={GITHUB} target="_blank" rel="noopener noreferrer">
-          GitHub
+        <a href="https://stellar.org/" target="_blank" rel="noopener noreferrer">
+          <img src="/stellar-logo-white.png" alt="Stellar" width={96} height={24} />
         </a>
+        <small>{t("landing.stellar_trademark_notice")}</small>
       </footer>
     </div>
   );

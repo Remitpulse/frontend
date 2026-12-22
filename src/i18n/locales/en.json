@@ -120,6 +120,7 @@
     "trust_check_title": "Listings are checked first",
     "trust_check_body": "The agent reviews a listing's title, description and link. It does not open uploaded files, so look at the creator too.",
     "final_title": "Open your first one.",
+    "stellar_trademark_notice": "Stellar is a trademark of the Stellar Development Foundation. All rights reserved. Remitpulse is independent software, not affiliated with, sponsored or endorsed by the Stellar Development Foundation.",
     "testnet_note": "Remitpulse is running on the Stellar test network. Payments use test USDC, which is not real money."
   }
 }
