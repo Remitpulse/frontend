@@ -8,6 +8,7 @@ RUN npm ci --legacy-peer-deps
 COPY . .
 ARG VITE_API_URL
 ARG VITE_STELLAR_NETWORK=testnet
+ARG VITE_SOROBAN_RPC_URL
 RUN npm run build
 
 # ── Serve stage ──────────────────────────────────────────────────────────────
