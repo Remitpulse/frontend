@@ -354,6 +354,67 @@
   --ornament: #228762;
 }
 
+.lp-snow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.62;
+}
+
+.lp-snow i {
+  --drift: 20px;
+  position: absolute;
+  top: -4px;
+  height: 100%;
+  animation: lp-snowfall linear infinite;
+}
+
+.lp-snow i:nth-child(even) {
+  --drift: -16px;
+}
+
+.lp-snow i::before {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+}
+
+@keyframes lp-snowfall {
+  0%, 100% {
+    opacity: 0;
+  }
+
+  12%, 86% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(var(--drift), 100%, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .lp-snow {
+    opacity: 0.42;
+  }
+
+  .lp-snow i:nth-child(n + 7) {
+    display: none;
+  }
+
+  .lp-snow i::before {
+    scale: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-snow i {
+    animation-play-state: paused;
+  }
+}
+
 .lp-hero h1 {
   max-width: 8em;
   font-size: clamp(50px, 7.4vw, 104px);
