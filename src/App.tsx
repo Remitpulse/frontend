@@ -13,6 +13,7 @@ import { Leaderboard }            from "./components/Leaderboard.js";
 import { AgentStatusPage }        from "./components/AgentStatusPage.js";
 import { PublishModal }           from "./components/PublishModal.js";
 import { PurchasesDashboard }     from "./components/PurchasesDashboard.js";
+import { BrandIcon }              from "./components/BrandIcon.js";
 import { BuyModal }               from "./components/BuyModal.js";
 import { CatalogStaleBanner }     from "./components/CatalogStaleBanner.js";
 import { ResourcePass }           from "./components/ResourcePass.js";
@@ -161,7 +162,10 @@ export default function App() {
   /* ── Bars ────────────────────────────────────────────────────────────── */
   const renderBar = () => (
     <header className="rp-bar rp-glass">
-      <a className="rp-brand" href="/"><img src="/icon.svg" alt="" />Remitpulse</a>
+      <a className="rp-brand" href="/">
+        <BrandIcon />
+        Remitpulse
+      </a>
       <nav className="rp-tabs" aria-label={t("nav.label")}>{renderTabs()}</nav>
       <div className="rp-bar__end">
         {wallet.status === "connected" ? (
