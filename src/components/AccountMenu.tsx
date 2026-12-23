@@ -10,7 +10,7 @@ interface Props {
   onCreator: () => void;
   onPublish: () => void;
   onSignOut: () => void;
-  /** Present only on the test network with a wallet connected. */
+  /** Present only on the test network. */
   onAddFunds?: () => void;
   onCashOut?: () => void;
   /** Present only while a wallet is connected. */

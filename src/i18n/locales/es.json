@@ -126,6 +126,7 @@
   "ramp": {
     "card_title": "Saldo de la billetera",
     "testnet": "Red de prueba",
+    "connect_hint": "Conecta Freighter para añadir fondos o retirarlos.",
     "balance_unknown": "No disponible",
     "test_only": "Solo red de prueba. No se mueve dinero real y nada llega a un banco.",
     "checking": "Revisando tu billetera…",

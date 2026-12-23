@@ -6,7 +6,7 @@ export interface WalletState {
   status: WalletStatus;
   address: string | null;
   error: string | null;
-  connect: () => Promise<void>;
+  connect: () => Promise<string | null>;
   disconnect: () => void;
 }
 
@@ -71,23 +71,25 @@ export function useWalletConnection(): WalletState {
       if (!isConnected) {
         setError("Freighter wallet not found. Install the Freighter browser extension.");
         setStatus("error");
-        return;
+        return null;
       }
 
       const { address: publicKey, error: accessError } = await freighter.requestAccess();
       if (accessError || !publicKey) {
         setError(accessError?.message ?? "Could not get your address from Freighter.");
         setStatus("error");
-        return;
+        return null;
       }
 
       localStorage.setItem(STORAGE_KEY, publicKey);
       setAddress(publicKey);
       setStatus("connected");
+      return publicKey;
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to connect wallet.";
       setError(message);
       setStatus("error");
+      return null;
     }
   }, []);
 

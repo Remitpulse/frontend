@@ -8,7 +8,7 @@ export function WalletFundsCard({
   walletAddress,
   onOpen,
 }: {
-  walletAddress: string;
+  walletAddress: string | null;
   onOpen: (kind: RampKind) => void;
 }) {
   const { t } = useTranslation();
@@ -19,9 +19,13 @@ export function WalletFundsCard({
         <p className="rp-funds__label">
           {t("ramp.card_title")} <Pill tone="orange">{t("ramp.testnet")}</Pill>
         </p>
-        <p className="rp-funds__value" aria-live="polite">
-          {funds ? `${formatUsdc(funds.usdc)} USDC` : failed ? t("ramp.balance_unknown") : "…"}
-        </p>
+        {walletAddress ? (
+          <p className="rp-funds__value" aria-live="polite">
+            {funds ? `${formatUsdc(funds.usdc)} USDC` : failed ? t("ramp.balance_unknown") : "…"}
+          </p>
+        ) : (
+          <p>{t("ramp.connect_hint")}</p>
+        )}
       </div>
       <div className="rp-funds__actions">
         <button type="button" className="rp-btn" onClick={() => onOpen("withdraw")}>

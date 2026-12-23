@@ -11,6 +11,10 @@ vi.mock("./api/resources.js", () => ({
   fetchRegistryStatus: vi.fn(),
 }));
 
+vi.mock("@stellar/freighter-api", () => ({
+  isConnected: vi.fn(async () => ({ isConnected: false })),
+}));
+
 function resource(overrides: Partial<Record<string, unknown>> = {}) {
   return {
     id: "1",
@@ -96,4 +100,18 @@ describe("App catalog empty states", () => {
     expect(within(dialog).getByText("Atlas of Stellar Networks")).toBeInTheDocument();
     expect(within(dialog).getByText("5.00 USDC")).toBeInTheDocument();
   });
+});
+
+it("shows both Testnet funding actions before a wallet is connected", async () => {
+  vi.mocked(fetchRegistryStatus).mockResolvedValue({ resourceCount: 0 });
+  vi.mocked(fetchCatalog).mockResolvedValue([]);
+  localStorage.removeItem("remitpulse-wallet");
+  render(<App />);
+
+  const wallet = screen.getByRole("region", { name: "Wallet balance" });
+  expect(within(wallet).getByText("Connect Freighter to add funds or cash out.")).toBeInTheDocument();
+  expect(within(wallet).getByRole("button", { name: "Cash out" })).toBeVisible();
+  await userEvent.click(within(wallet).getByRole("button", { name: "Add funds" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Freighter wallet not found");
+  expect(screen.queryByRole("dialog", { name: "Add funds" })).not.toBeInTheDocument();
 });
