@@ -126,6 +126,7 @@
   "ramp": {
     "card_title": "Wallet balance",
     "testnet": "Test network",
+    "connect_hint": "Connect Freighter to add funds or cash out.",
     "balance_unknown": "Unavailable",
     "test_only": "Test network only. No real money moves and nothing reaches a bank.",
     "checking": "Checking your wallet…",

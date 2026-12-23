@@ -141,9 +141,12 @@ export default function App() {
     }
   }
 
-  /* Test network only: null hides every entry point. */
   const rampWallet = RAMPS_ENABLED && wallet.status === "connected" ? wallet.address : null;
-  const openRamp = (direction: RampKind) => setActiveModal({ kind: "ramp", direction });
+  async function openRamp(direction: RampKind) {
+    if (!RAMPS_ENABLED) return;
+    const address = rampWallet ?? await wallet.connect();
+    if (address) setActiveModal({ kind: "ramp", direction });
+  }
 
   const waiting = hasFilters && settledFilters !== filters;
   const isLoading = waiting || resourcesStatus === "idle" || resourcesStatus === "loading";
@@ -197,8 +200,8 @@ export default function App() {
           onCreator={() => setShowSignIn(true)}
           onPublish={() => setShowPublish(true)}
           onSignOut={() => { publisher.signOut(); openTab("catalog"); }}
-          onAddFunds={rampWallet ? () => openRamp("deposit") : undefined}
-          onCashOut={rampWallet ? () => openRamp("withdraw") : undefined}
+          onAddFunds={RAMPS_ENABLED ? () => void openRamp("deposit") : undefined}
+          onCashOut={RAMPS_ENABLED ? () => void openRamp("withdraw") : undefined}
           onDisconnect={wallet.status === "connected" ? wallet.disconnect : undefined} />
       </div>
     </header>
@@ -322,7 +325,7 @@ export default function App() {
           </div>
         )}
 
-        {(tab === "purchases" || (tab === "dashboard" && API_KEY)) && rampWallet && (
+        {RAMPS_ENABLED && (tab === "catalog" || tab === "purchases" || (tab === "dashboard" && API_KEY)) && (
           <WalletFundsCard key={activeModal?.kind === "ramp" ? "open" : "closed"} walletAddress={rampWallet} onOpen={openRamp} />
         )}
         {tab === "catalog"     && renderCatalog()}
