@@ -4,12 +4,15 @@ import "@testing-library/jest-dom/vitest";
 import "../i18n/config.js";
 
 // jsdom doesn't implement matchMedia; useTheme() calls it unconditionally on mount.
-window.matchMedia ??= () =>
-  ({
-    matches: false,
-    addEventListener: () => {},
-    removeEventListener: () => {},
-  }) as unknown as MediaQueryList;
+// Tests marked `@vitest-environment node` have no window at all.
+if (typeof window !== "undefined") {
+  window.matchMedia ??= () =>
+    ({
+      matches: false,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }) as unknown as MediaQueryList;
+}
 
 // jsdom in this config leaves localStorage undefined; useTheme() and
 // useWalletConnection() touch it on mount. Provide a minimal in-memory shim.

@@ -41,6 +41,7 @@
     "vitest": "^4.1.7"
   },
   "overrides": {
+    "axios": "~1.21.0",
     "semver": "^7.6.3",
     "glob": "^15.0.9",
     "minimatch": "^11.0.20",

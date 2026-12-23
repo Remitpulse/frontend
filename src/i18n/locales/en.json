@@ -122,5 +122,49 @@
     "final_title": "Open your first one.",
     "stellar_trademark_notice": "Stellar is a trademark of the Stellar Development Foundation. All rights reserved. Remitpulse is independent software, not affiliated with, sponsored or endorsed by the Stellar Development Foundation.",
     "testnet_note": "Remitpulse is running on the Stellar test network. Payments use test USDC, which is not real money."
+  },
+  "ramp": {
+    "card_title": "Wallet balance",
+    "testnet": "Test network",
+    "balance_unknown": "Unavailable",
+    "test_only": "Test network only. No real money moves and nothing reaches a bank.",
+    "checking": "Checking your wallet…",
+    "setup_body": "Your wallet needs to accept USDC first. You do this once, in Freighter.",
+    "setup_new_body": "This wallet is new to the test network. We'll create its free test account, then you approve USDC once in Freighter.",
+    "setup_cta": "Set up wallet",
+    "needed": "{{title}} costs {{price}} USDC. You have {{balance}}.",
+    "amount_label": "Amount in USDC",
+    "presets": "Quick amounts",
+    "limits": "From {{min}} to {{max}} USDC. You have {{balance}}.",
+    "continue": "Continue",
+    "approve": "Approve in Freighter…",
+    "open_page": "Open the test cash page",
+    "page_waiting": "Waiting for you to finish there…",
+    "you_send": "You send",
+    "goes_to": "Goes to",
+    "provider": "Stellar test cash service",
+    "send": "Send {{amount}} USDC",
+    "new_balance": "Your balance is {{balance}} USDC.",
+    "back_to_purchase": "Back to your purchase",
+    "finish": "Done",
+    "start_again": "Start again",
+    "view_status": "View transfer status",
+    "short": "You have {{balance}} USDC. This costs {{price}}.",
+    "deposit": {
+      "title": "Add funds",
+      "action": "Add funds",
+      "page_body": "Finish on the test cash page. It asks for a name and email, and you can make these up. Then come back here.",
+      "waiting": "Adding USDC to your wallet…",
+      "done": "Funds added"
+    },
+    "withdraw": {
+      "title": "Cash out",
+      "action": "Cash out",
+      "page_body": "Enter the test payout details on the next page. You can make these up, so don't use your real bank account. Then come back here to send the USDC.",
+      "waiting": "The test service is finishing your cash-out…",
+      "done": "Cash-out complete",
+      "too_low": "You need at least {{min}} USDC to cash out. You have {{balance}}.",
+      "limits": "From {{min}} to {{max}} USDC at a time. You have {{balance}}."
+    }
   }
 }

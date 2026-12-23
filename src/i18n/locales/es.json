@@ -122,5 +122,49 @@
     "final_title": "Abre el primero.",
     "stellar_trademark_notice": "Stellar es una marca de Stellar Development Foundation. Todos los derechos reservados. Remitpulse es software independiente y no está afiliado, patrocinado ni respaldado por Stellar Development Foundation.",
     "testnet_note": "Remitpulse funciona en la red de pruebas de Stellar. Los pagos usan USDC de prueba, que no es dinero real."
+  },
+  "ramp": {
+    "card_title": "Saldo de la billetera",
+    "testnet": "Red de prueba",
+    "balance_unknown": "No disponible",
+    "test_only": "Solo red de prueba. No se mueve dinero real y nada llega a un banco.",
+    "checking": "Revisando tu billetera…",
+    "setup_body": "Tu billetera debe aceptar USDC primero. Se hace una sola vez, en Freighter.",
+    "setup_new_body": "Esta billetera es nueva en la red de prueba. Crearemos su cuenta de prueba gratuita y luego apruebas USDC una vez en Freighter.",
+    "setup_cta": "Configurar billetera",
+    "needed": "{{title}} cuesta {{price}} USDC. Tienes {{balance}}.",
+    "amount_label": "Importe en USDC",
+    "presets": "Importes rápidos",
+    "limits": "De {{min}} a {{max}} USDC. Tienes {{balance}}.",
+    "continue": "Continuar",
+    "approve": "Aprueba en Freighter…",
+    "open_page": "Abrir la página de prueba",
+    "page_waiting": "Esperando a que termines allí…",
+    "you_send": "Envías",
+    "goes_to": "Va a",
+    "provider": "Servicio de prueba de Stellar",
+    "send": "Enviar {{amount}} USDC",
+    "new_balance": "Tu saldo es de {{balance}} USDC.",
+    "back_to_purchase": "Volver a tu compra",
+    "finish": "Listo",
+    "start_again": "Empezar de nuevo",
+    "view_status": "Ver el estado",
+    "short": "Tienes {{balance}} USDC. Esto cuesta {{price}}.",
+    "deposit": {
+      "title": "Añadir fondos",
+      "action": "Añadir fondos",
+      "page_body": "Termina en la página de prueba. Pide un nombre y un correo, y puedes inventarlos. Luego vuelve aquí.",
+      "waiting": "Añadiendo USDC a tu billetera…",
+      "done": "Fondos añadidos"
+    },
+    "withdraw": {
+      "title": "Retirar",
+      "action": "Retirar",
+      "page_body": "Escribe los datos de pago de prueba en la página siguiente. Puedes inventarlos: no uses tu cuenta bancaria real. Luego vuelve aquí para enviar los USDC.",
+      "waiting": "El servicio de prueba está terminando tu retiro…",
+      "done": "Retiro completado",
+      "too_low": "Necesitas al menos {{min}} USDC para retirar. Tienes {{balance}}.",
+      "limits": "De {{min}} a {{max}} USDC por vez. Tienes {{balance}}."
+    }
   }
 }

@@ -29,6 +29,12 @@ Open the [live Remitpulse Testnet app](https://remitpulse-testnet.vercel.app/) w
 
 The purchase settled at Testnet ledger **6370501**. The receipt identifies the resource, buyer, publisher, and amount. The browser saved the file as `stellar-fee-reference.txt`, and its bytes matched the upload. [Backend PR #99](https://github.com/Remitpulse/backend/pull/99) exposes `Content-Disposition` to the allowed frontend origins so the web app can read the original filename.
 
+## Add funds and cash out (Testnet only)
+
+With a wallet connected, **Add funds** and **Cash out** move Testnet USDC through the Stellar Development Foundation's [test anchor](https://testanchor.stellar.org/) using SEP-10 and SEP-24. No real money moves. Remitpulse never holds the funds: the user signs each step in Freighter.
+
+The feature is off unless `VITE_STELLAR_NETWORK` is unset or `testnet`. The code is in `src/lib/ramp.ts`.
+
 ## What is Remitpulse?
 
 Remitpulse is a decentralised marketplace where creators publish **paywalled digital resources** — APIs, datasets, documents, and research — secured by **x402 Stellar micropayments** and **Soroban smart contracts**. Buyers pay once (or subscribe) and get on-chain proof of access.
