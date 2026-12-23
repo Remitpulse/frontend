@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EditPriceModal }         from "./components/EditPriceModal.js";
 import { TransferOwnershipModal } from "./components/TransferOwnershipModal.js";
@@ -25,8 +25,14 @@ import { useCatalog }             from "./hooks/useCatalog.js";
 import { useWalletConnection }    from "./hooks/useWalletConnection.js";
 import { usePublisherKey }        from "./hooks/usePublisherKey.js";
 import { CreatorSignInModal }     from "./components/CreatorSignInModal.js";
+import { WalletFundsCard }       from "./components/WalletFundsCard.js";
+import { RAMPS_ENABLED, type RampKind } from "./lib/ramp.js";
 import { fetchRegistryStatus }    from "./api/resources.js";
 import type { CatalogFilters }    from "./api/resources.js";
+
+/* Loaded only when someone adds funds or cashes out. */
+const RampSheet = lazy(() =>
+  import("./components/RampSheet.js").then((m) => ({ default: m.RampSheet })));
 
 /* ─── types ─────────────────────────────────────────────────────────────── */
 export interface Resource {
@@ -49,6 +55,7 @@ type ActiveModal =
   | { kind: "register";           resource: Resource }
   | { kind: "preview";            resource: Resource }
   | { kind: "buy";                resource: Resource }
+  | { kind: "ramp"; direction: RampKind; resource?: Resource }
   | null;
 
 type Tab = "catalog" | "dashboard" | "leaderboard" | "purchases" | "agent";
@@ -134,6 +141,10 @@ export default function App() {
     }
   }
 
+  /* Test network only: null hides every entry point. */
+  const rampWallet = RAMPS_ENABLED && wallet.status === "connected" ? wallet.address : null;
+  const openRamp = (direction: RampKind) => setActiveModal({ kind: "ramp", direction });
+
   const waiting = hasFilters && settledFilters !== filters;
   const isLoading = waiting || resourcesStatus === "idle" || resourcesStatus === "loading";
   const registryCount = registryData?.resourceCount ?? null;
@@ -186,6 +197,8 @@ export default function App() {
           onCreator={() => setShowSignIn(true)}
           onPublish={() => setShowPublish(true)}
           onSignOut={() => { publisher.signOut(); openTab("catalog"); }}
+          onAddFunds={rampWallet ? () => openRamp("deposit") : undefined}
+          onCashOut={rampWallet ? () => openRamp("withdraw") : undefined}
           onDisconnect={wallet.status === "connected" ? wallet.disconnect : undefined} />
       </div>
     </header>
@@ -309,6 +322,9 @@ export default function App() {
           </div>
         )}
 
+        {(tab === "purchases" || (tab === "dashboard" && API_KEY)) && rampWallet && (
+          <WalletFundsCard key={activeModal?.kind === "ramp" ? "open" : "closed"} walletAddress={rampWallet} onOpen={openRamp} />
+        )}
         {tab === "catalog"     && renderCatalog()}
         {tab === "leaderboard" && <Leaderboard />}
         {tab === "purchases"   && <PurchasesDashboard initialWallet={wallet.address ?? ""} />}
@@ -334,7 +350,19 @@ export default function App() {
         <BuyModal resourceId={activeModal.resource.id} resourceTitle={activeModal.resource.title} price={activeModal.resource.price}
           recipient={activeModal.resource.walletAddress} accessUrl={activeModal.resource.accessUrl}
           walletAddress={wallet.status === "connected" ? wallet.address : null}
+          onAddFunds={rampWallet
+            ? () => setActiveModal({ kind: "ramp", direction: "deposit", resource: activeModal.resource })
+            : undefined}
           onClose={() => setActiveModal(null)} onCopyUrl={handleCopyUrl} />
+      )}
+      {activeModal?.kind === "ramp" && rampWallet && (
+        <Suspense fallback={null}>
+          <RampSheet kind={activeModal.direction} walletAddress={rampWallet}
+            neededFor={activeModal.resource}
+            onClose={() => setActiveModal(null)}
+            onFinished={() => setActiveModal(
+              activeModal.resource ? { kind: "buy", resource: activeModal.resource } : null)} />
+        </Suspense>
       )}
       {activeModal?.kind === "editPrice" && (
         <EditPriceModal resourceId={activeModal.resource.id} currentPrice={activeModal.resource.price}

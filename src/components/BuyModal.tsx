@@ -1,4 +1,6 @@
+import { useTranslation } from "react-i18next";
 import { useBuyResource } from "../hooks/useBuyResource.js";
+import { formatUsdc, useWalletFunds } from "../hooks/useWalletFunds.js";
 import { sealColor } from "../lib/seal.js";
 import { Icon, Notice, Seal, Sheet, Spinner, passStyle } from "./ui.js";
 
@@ -13,6 +15,8 @@ interface BuyModalProps {
   onClose: () => void;
   /** Copy-URL fallback so buyers can still pay via another x402 client. */
   onCopyUrl: (url: string) => void;
+  /** Offered when the wallet is short of USDC. Absent when it is not available. */
+  onAddFunds?: () => void;
 }
 
 /**
@@ -30,8 +34,12 @@ export function BuyModal({
   walletAddress,
   onClose,
   onCopyUrl,
+  onAddFunds,
 }: BuyModalProps) {
   const { status, result, error, buy, reset } = useBuyResource(walletAddress);
+  const { t } = useTranslation();
+  const { funds } = useWalletFunds(onAddFunds ? walletAddress : null);
+  const short = funds !== null && Number(funds.usdc) < Number(price);
   const paying = status === "paying";
 
   const handleClose = () => {
@@ -74,11 +82,21 @@ export function BuyModal({
             </Notice>
           )}
 
+          {short && !paying && (
+            <Notice tone="orange">
+              {t("ramp.short", { balance: formatUsdc(funds.usdc), price })}
+            </Notice>
+          )}
+
           {paying ? (
             <div role="status" aria-busy="true" className="rp-working">
               <Spinner />
               Approve in Freighter and wait for settlement…
             </div>
+          ) : short ? (
+            <button type="button" onClick={onAddFunds} className="rp-btn rp-btn--primary rp-btn--block">
+              {t("ramp.deposit.action")}
+            </button>
           ) : (
             <button
               type="button"

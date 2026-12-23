@@ -10,6 +10,9 @@ interface Props {
   onCreator: () => void;
   onPublish: () => void;
   onSignOut: () => void;
+  /** Present only on the test network with a wallet connected. */
+  onAddFunds?: () => void;
+  onCashOut?: () => void;
   /** Present only while a wallet is connected. */
   onDisconnect?: () => void;
 }
@@ -69,6 +72,8 @@ export function AccountMenu(props: Props) {
           {props.signedIn
             ? item(t("account.publish_long"), props.onPublish)
             : item(t("account.become_creator"), props.onCreator)}
+          {props.onAddFunds && item(t("ramp.deposit.action"), props.onAddFunds)}
+          {props.onCashOut && item(t("ramp.withdraw.action"), props.onCashOut)}
           <hr />
           {item(props.dark ? t("account.light") : t("account.dark"), props.onToggleTheme)}
           {item(t("language.switch_to"), props.onToggleLanguage)}
