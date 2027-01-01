@@ -14,7 +14,7 @@
     "@sentry/react": "^10.62.0",
     "@stellar/freighter-api": "^6.0.1",
     "@stellar/stellar-sdk": "^17.5.0",
-    "@x402/fetch": "^2.9.0",
+    "@x402/fetch": "^2.35.0",
     "@x402/stellar": "^2.9.0",
     "i18next": "^27.2.16",
     "react": "^18.3.1",
