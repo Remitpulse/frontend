@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@sentry/react": "^10.62.0",
+    "@sentry/react": "^11.30.0",
     "@stellar/freighter-api": "^6.0.1",
     "@stellar/stellar-sdk": "^17.5.0",
     "@x402/fetch": "^2.9.0",
